@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postular a SIPAM Chiloé - Cooperativa UNESCO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .gradient-green { background: linear-gradient(135deg, #059669 0%, #0d9488 100%); }
+        .gradient-blue { background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%); }
+        .gradient-purple { background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%); }
+        .gradient-amber { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); }
+        
+        /* Animaciones */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float { animation: float 3s ease-in-out infinite; }
+        
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        .pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+
+        /* Preview de imagen */
+        #preview-container img {
+            max-height: 400px;
+            object-fit: cover;
+        }
+
+        /* Estilos para el paso actual */
+        .step-active {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(5, 150, 105, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+<!-- HEADER -->
+<header class="gradient-green text-white shadow-2xl sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <span class="text-5xl float">🌊</span>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold">Cooperativa SIPAM Chiloé</h1>
+                    <p class="text-sm text-emerald-200">UNESCO GIAHS · Patrimonio Agrícola Mundial</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <div class="text-right">
+                    <p class="text-xs opacity-90">¿Ya eres miembro?</p>
+                    <a href="#" class="text-sm font-bold hover:text-emerald-200 transition">Iniciar Sesión →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container mx-auto px-4 py-8 md:py-12">
+
+    <!-- HERO SECTION -->
+    <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-6xl font-bold text-gray-900 mb-4">
+            ¡Únete a SIPAM Chiloé! 🌱
+        </h2>
+        <p class="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto">
+            Forma parte de la economía circular del archipiélago. 
+            <span class="text-emerald-600 font-bold">Vende tus productos, comparte tus conocimientos, crece con la comunidad.</span>
+        </p>
+    </div>
+
+    <!-- OPCIONES DE PARTICIPACIÓN -->
+    <div class="grid md:grid-cols-2 gap-8 mb-12 max-w-5xl mx-auto">
+        
+        <!-- OPCIÓN 1: GUARDIÁN SIPAM -->
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden hover:scale-105 transition duration-300 border-4 border-emerald-500">
+            <div class="gradient-green text-white p-8 text-center">
+                <div class="text-6xl mb-4">👨‍🌾</div>
+                <h3 class="text-3xl font-bold mb-2">Guardián SIPAM</h3>
+                <p class="text-emerald-100 text-lg">Maestro de oficios tradicionales</p>
+            </div>
+            <div class="p-8">
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">✅</span>
+                        <p class="text-gray-700"><strong>Recibe turistas</strong> y enseña tu oficio ancestral</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">💰</span>
+                        <p class="text-gray-700"><strong>Gana dinero real:</strong> 63.75% de cada venta</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">🏆</span>
+                        <p class="text-gray-700"><strong>Certificación UNESCO</strong> internacional</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">🪙</span>
+                        <p class="text-gray-700"><strong>Puntos Minkoo:</strong> compra en el trueque</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">🗳️</span>
+                        <p class="text-gray-700"><strong>Poder de voto</strong> en decisiones cooperativa</p>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-4 mb-6">
+                    <p class="text-sm text-amber-900 font-semibold">
+                        ⚠️ Requiere: Oficio tradicional + Espacio para recibir turistas + Aprobación de la cooperativa
+                    </p>
+                </div>
+
+                <button onclick="iniciarPostulacionGuardian()" class="w-full gradient-green text-white font-bold py-4 rounded-xl text-lg hover:opacity-90 transition shadow-lg">
+                    Postular como Guardián →
+                </button>
+            </div>
+        </div>
+
+        <!-- OPCIÓN 2: PRODUCTOR TRUEQUE -->
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden hover:scale-105 transition duration-300 border-4 border-purple-500">
+            <div class="gradient-purple text-white p-8 text-center">
+                <div class="text-6xl mb-4">🏪</div>
+                <h3 class="text-3xl font-bold mb-2">Productor Minkoo</h3>
+                <p class="text-purple-100 text-lg">Vende en el marketplace local</p>
+            </div>
+            <div class="p-8">
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">🔄</span>
+                        <p class="text-gray-700"><strong>Vende tus productos</strong> a guardianes y vecinos</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">🪙</span>
+                        <p class="text-gray-700"><strong>Recibe Puntos Minkoo</strong> (1 punto = $100)</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">🛒</span>
+                        <p class="text-gray-700"><strong>Compra lo que necesites</strong> con tus puntos</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">🌐</span>
+                        <p class="text-gray-700"><strong>Economía circular:</strong> fortalece Chiloé</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <span class="text-2xl">✨</span>
+                        <p class="text-gray-700"><strong>Sin requisitos complejos:</strong> ¡empieza ya!</p>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 border-2 border-green-300 rounded-xl p-4 mb-6">
+                    <p class="text-sm text-green-900 font-semibold">
+                        ✅ Solo necesitas: Producto local + Foto + Precio en puntos Minkoo
+                    </p>
+                </div>
+
+                <button onclick="iniciarRegistroProductor()" class="w-full gradient-purple text-white font-bold py-4 rounded-xl text-lg hover:opacity-90 transition shadow-lg">
+                    Registrarse como Productor →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: FORMULARIO GUARDIÁN (oculto inicialmente) -->
+    <div id="form-guardian" class="hidden max-w-4xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+            <button onclick="volverInicio()" class="text-emerald-600 hover:text-emerald-700 font-bold mb-6 flex items-center">
+                ← Volver al inicio
+            </button>
+
+            <div class="text-center mb-8">
+                <div class="text-6xl mb-4">👨‍🌾</div>
+                <h2 class="text-4xl font-bold text-gray-900 mb-3">Postulación Guardián SIPAM</h2>
+                <p class="text-xl text-gray-600">Comparte tu conocimiento ancestral con el mundo</p>
+            </div>
+
+            <!-- PASOS DEL PROCESO -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold mb-6 text-center">📋 Proceso de Certificación (30 días aprox.)</h3>
+                <div class="grid md:grid-cols-5 gap-4">
+                    <div class="text-center p-4 bg-emerald-50 rounded-xl">
+                        <div class="bg-emerald-500 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2 font-bold">1</div>
+                        <p class="text-sm font-semibold">Postulas Aquí</p>
+                        <p class="text-xs text-gray-600">Hoy</p>
+                    </div>
+                    <div class="text-center p-4 bg-blue-50 rounded-xl">
+                        <div class="bg-blue-500 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2 font-bold">2</div>
+                        <p class="text-sm font-semibold">Te Contactamos</p>
+                        <p class="text-xs text-gray-600">2-3 días</p>
+                    </div>
+                    <div class="text-center p-4 bg-purple-50 rounded-xl">
+                        <div class="bg-purple-500 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2 font-bold">3</div>
+                        <p class="text-sm font-semibold">Entrevista</p>
+                        <p class="text-xs text-gray-600">Semana 1-2</p>
+                    </div>
+                    <div class="text-center p-4 bg-amber-50 rounded-xl">
+                        <div class="bg-amber-500 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2 font-bold">4</div>
+                        <p class="text-sm font-semibold">Demostración</p>
+                        <p class="text-xs text-gray-600">Semana 2-3</p>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-xl">
+                        <div class="bg-green-500 text-white rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2 font-bold">5</div>
+                        <p class="text-sm font-semibold">Certificación</p>
+                        <p class="text-xs text-gray-600">Semana 4</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FORMULARIO -->
+            <form id="guardian-form" onsubmit="submitGuardian(event)">
+                <div class="space-y-6">
+                    
+                    <!-- DATOS PERSONALES -->
+                    <div class="bg-gray-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-4">👤 Tus Datos</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-semibold mb-2 text-gray-700">Nombre Completo *</label>
+                                <input type="text" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:outline-none" placeholder="Ej: Juan Pérez González" />
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-2 text-gray-700">RUT *</label>
+                                <input type="text" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:outline-none" placeholder="12.345.678-9" />
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-2 text-gray-700">Teléfono / WhatsApp *</label>
+                                <input type="tel" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:outline-none" placeholder="+56 9 1234 5678" />
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-2 text-gray-700">Email</label>
+                                <input type="email" class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:outline-none" placeholder="tu@email.com (opcional)" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UBICACIÓN -->
+                    <div class="bg-gray-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-4">📍 ¿Dónde Vives?</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-semibold mb-2 text-gray-700">Comuna *</label>
+                                <select required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:outline-none">
+                                    <option value="">Selecciona tu comuna</option>
+                                    <option>Ancud</option>
+                                    <option>Castro</option>
+                                    <option>Chonchi</option>
+                                    <option>Curaco de Vélez</option>
+                                    <option>Dalcahue</option>
+                                    <option>Puqueldón</option>
+                                    <option>Queilén</option>
+                                    <option>Quellón</option>
+                                    <option>Quemchi</option>
+                                    <option>Quinchao</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-2 text-gray-700">Sector / Localidad *</label>
+                                <input type="text" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:outline-none" placeholder="Ej: Rilán, Cucao, Tenaún..." />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TIPO DE ORGANIZACIÓN -->
+                    <div class="bg-gray-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-4">🤝 ¿Cómo Te Organizas?</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center space-x-3 p-4 border-2 border-gray-300 rounded-xl cursor-pointer hover:bg-white hover:border-emerald-500 transition">
+                                <input type="radio" name="organizacion" value="individual" required class="w-5 h-5 text-emerald-600" />
+                                <div>
+                                    <p class="font-semibold">👤 Soy Independiente</p>
+                                    <p class="text-sm text-gray-600">Trabajo solo, por mi cuenta</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-4 border-2 border-gray-300 rounded-xl cursor-pointer hover:bg-white hover:border-emerald-500 transition">
+                                <input type="radio" name="organizacion" value="cooperativa" class="w-5 h-5 text-emerald-600" />
+                                <div>
+                                    <p class="font-semibold">🤝 Cooperativa</p>
+                                    <p class="text-sm text-gray-600">Somos varios organizados como cooperativa</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-4 border-2 border-gray-300 rounded-xl cursor-pointer hover:bg-white hover:border-emerald-500 transition">
+                                <input type="radio" name="organizacion" value="grupo" class="w-5 h-5 text-emerald-600" />
+                                <div>
+                                    <p class="font-semibold">👥 Grupo / Asociación</p>
+                                    <p class="text-sm text-gray-600">Trabajamos juntos pero sin formalización legal</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-4 border-2 border-gray-300 rounded-xl cursor-pointer hover:bg-white hover:border-emerald-500 transition">
+                                <input type="radio" name="organizacion" value="sindicato" class="w-5 h-5 text-emerald-600" />
+                                <div>
+                                    <p class="font-semibold">⚒️ Sindicato</p>
+                                    <p class="text-sm text-gray-600">Organización sindical de trabajadores</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- OFICIO / CONOCIMIENTO -->
+                    <div class="bg-gray-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-4">⚒️ Tu Oficio o Conocimiento Ancestral</h3>
+                        <div class="mb-4">
+                            <label class="block font-semibold mb-2 text-gray-700">¿Qué sabes hacer? *</label>
+                            <select required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:outline-none">
+                                <option value="">Selecciona tu oficio principal</option>
+                                <option>🔨 Carpintería Naval (Maestro de Ribera)</option>
+                                <option>⛵ Navegación Tradicional</option>
+                                <option>🧶 Tejido en Telar Chilote</option>
+                                <option>🧺 Cestería Tradicional</option>
+                                <option>⛪ Restauración de Iglesias</option>
+                                <option>🥔 Agricultura SIPAM (Papas Nativas)</option>
+                                <option>🌱 Horticultura Tradicional</option>
+                                <option>🎣 Pesca Artesanal</option>
+                                <option>🦪 Marisqueo / Cultivos Marinos</option>
+                                <option>🍲 Gastronomía Chilota (Curanto, Milcao)</option>
+                                <option>🌲 Conocimiento Bosque Nativo</option>
+                                <option>🌿 Medicina con Hierbas</option>
+                                <option>🐑 Crianza de Ovejas / Lana</option>
+                                <option>🎵 Música Tradicional Chilota</option>
+                                <option>📚 Otro (especificar abajo)</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block font-semibold mb-2 text-gray-700">¿Cuántos años llevas haciendo esto? *</label>
+                            <input type="number" min="1" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:outline-none" placeholder="Ej: 15 años" />
+                        </div>
+                        <div>
+                            <label class="block font-semibold mb-2 text-gray-700">Cuéntanos cómo aprendiste este oficio *</label>
+                            <textarea rows="4" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:outline-none" placeholder="Ej: Lo aprendí de mi abuelo que fue maestro de ribera toda su vida. Él me enseñó desde niño a trabajar la madera..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- FOTO DEL PRODUCTO/SERVICIO -->
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl border-2 border-purple-300">
+                        <h3 class="text-xl font-bold mb-4">📸 Foto de Tu Trabajo</h3>
+                        <p class="text-gray-700 mb-4">Sube una foto que muestre tu oficio o producto. Puede ser tu taller, una embarcación, tus tejidos, tu huerto, etc.</p>
+                        
+                        <div class="mb-4">
+                            <label class="block w-full cursor-pointer">
+                                <div class="border-4 border-dashed border-purple-300 rounded-2xl p-8 text-center hover:border-purple-500 hover:bg-white transition">
+                                    <div class="text-5xl mb-3">📷</div>
+                                    <p class="font-bold text-lg text-purple-700 mb-2">Toca aquí para sacar una foto</p>
+                                    <p class="text-sm text-gray-600">o selecciona una imagen de tu galería</p>
+                                </div>
+                                <input type="file" accept="image/*" capture="environment" class="hidden" onchange="previewImage(event)" />
+                            </label>
+                        </div>
+
+                        <div id="preview-container" class="hidden">
+                            <div class="bg-white p-4 rounded-xl">
+                                <p class="font-semibold mb-2">Vista previa:</p>
+                                <img id="image-preview" class="w-full rounded-lg" />
+                                <button type="button" onclick="removeImage()" class="mt-3 text-red-600 hover:text-red-700 font-semibold">
+                                    ✕ Cambiar foto
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ESPACIO PARA TURISTAS -->
+                    <div class="bg-gray-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-4">🏠 Espacio para Recibir Turistas</h3>
+                        <div>
+                            <label class="block font-semibold mb-2 text-gray-700">Describe dónde recibirías a los visitantes *</label>
+                            <textarea rows="4" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:outline-none" placeholder="Ej: Tengo un taller de 30m² con todas las herramientas tradicionales. Puedo recibir hasta 6 personas a la vez..."></textarea>
+                        </div>
+                        <div class="mt-4">
+                            <label class="block font-semibold mb-2 text-gray-700">¿Cuántas experiencias podrías ofrecer al mes? *</label>
+                            <select required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:outline-none">
+                                <option value="">Selecciona</option>
+                                <option>2-4 experiencias al mes</option>
+                                <option>5-8 experiencias al mes</option>
+                                <option>9-12 experiencias al mes</option>
+                                <option>Más de 12 al mes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- BENEFICIOS RECORDATORIO -->
+                    <div class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-4">🎁 Recuerda: Si te aceptamos recibirás...</h3>
+                        <div class="grid md:grid-cols-2 gap-3 text-sm">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl">✅</span>
+                                <span>Certificación UNESCO oficial</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl">✅</span>
+                                <span>63.75% de cada venta que hagas</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl">✅</span>
+                                <span>Puntos Minkoo para comprar en trueque</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl">✅</span>
+                                <span>Capacitaciones gratis (idiomas, turismo)</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl">✅</span>
+                                <span>Marketing internacional en plataforma</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xl">✅</span>
+                                <span>Derecho a voto en la cooperativa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ACEPTACIÓN TÉRMINOS -->
+                    <div class="bg-blue-50 border-2 border-blue-300 p-6 rounded-2xl">
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" required class="mt-1 w-5 h-5 text-emerald-600" />
+                            <span class="text-sm text-gray-800">
+                                <strong>Acepto los términos:</strong> Entiendo que si soy aceptado, el 4.25% de mis ventas se convertirá automáticamente a Puntos Minkoo para usar en el trueque comunitario. También acepto participar en el sistema de gobernanza democrática de la cooperativa (1 guardián = 1 voto).
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- BOTÓN ENVIAR -->
+                    <button type="submit" class="w-full gradient-green text-white font-bold py-5 rounded-2xl text-xl hover:opacity-90 transition shadow-2xl pulse-soft">
+                        🚀 Enviar Mi Postulación
+                    </button>
+
+                    <p class="text-center text-sm text-gray-600">
+                        ⏱️ Te contactaremos en <strong>2-3 días hábiles</strong> para coordinar la entrevista
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: FORMULARIO PRODUCTOR (oculto inicialmente) -->
+    <div id="form-productor" class="hidden max-w-4xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+            <button onclick="volverInicio()" class="text-purple-600 hover:text-purple-700 font-bold mb-6 flex items-center">
+                ← Volver al inicio
+            </button>
+
+            <div class="text-center mb-8">
+                <div class="text-6xl mb-4">🏪</div>
+                <h2 class="text-4xl font-bold text-gray-900 mb-3">Registro Productor Minkoo</h2>
+                <p class="text-xl text-gray-600">Vende tus productos en el marketplace comunitario</p>
+            </div>
+
+            <!-- QUÉ ES TRUEQUE MINKOO -->
+            <div class="bg-gradient-to-br from-purple-600 to-pink-600 text-white rounded-2xl p-8 mb-8">
+                <h3 class="text-2xl font-bold mb-4">🔄 ¿Qué es el Trueque Minkoo?</h3>
+                <div class="space-y-3 text-lg">
+                    <p>
+                        <strong>Es simple:</strong> Los Guardianes SIPAM ganan "Puntos Minkoo" cuando venden experiencias turísticas. 
+                        <span class="bg-white bg-opacity-20 px-2 py-1 rounded">Están OBLIGADOS a gastar estos puntos</span> 
+                        comprando productos y servicios dentro de Chiloé.
+                    </p>
+                    <p>
+                        <strong>Tú puedes vender:</strong> Papas, verduras, mariscos, tejidos, artesanías, servicios (reparaciones, transporte), comida preparada, ¡lo que sea que produzcas!
+                    </p>
+                    <p class="text-xl font-bold bg-white bg-opacity-20 p-3 rounded-lg">
+                        💰 1 Punto Minkoo = $100 pesos chilenos
+                    </p>
+                    <p>
+                        <strong>La diferencia:</strong> Tú NO necesitas ser Guardián certificado. Solo vendes tus productos y ganas puntos que puedes usar para comprar lo que necesites de otros productores.
+                    </p>
+                </div>
+            </div>
+
+            <!-- VENTAJAS -->
+            <div class="grid md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-green-50 border-2 border-green-300 p-4 rounded-xl text-center">
+                    <div class="text-3xl mb-2">⚡</div>
+                    <p class="font-bold text-green-900">Rápido y Fácil</p>
+                    <p class="text-sm text-gray-700">Aprobación en 24 horas</p>
+                </div>
+                <div class="bg-blue-50 border-2 border-blue-300 p-4 rounded-xl text-center">
+                    <div class="text-3xl mb-2">🌱</div>
+                    <p class="font-bold text-blue-900">Sin Comisiones</p>
+                    <p class="text-sm text-gray-700">Te quedas con el 100%</p>
+                </div>
+                <div class="bg-purple-50 border-2 border-purple-300 p-4 rounded-xl text-center">
+                    <div class="text-3xl mb-2">🤝</div>
+                    <p class="font-bold text-purple-900">Economía Local</p>
+                    <p class="text-sm text-gray-700">Fortaleces tu comunidad</p>
+                </div>
+            </div>
+
+            <!-- FORMULARIO PRODUCTOR -->
+            <form id="productor-form" onsubmit="submitProductor(event)">
+                <div class="space-y-6">
+                    
+                    <!-- DATOS BÁSICOS -->
+                    <div class="bg-gray-50 p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-4">👤 Tus Datos</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-semibold mb-2">Nombre o Nombre del Negocio *</label>
+                                <input type="text" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none" placeholder="Ej: María González o 'Papas Don Pedro'" />
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-2">Teléfono / WhatsApp *</label>
+                                <input type="tel" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none" placeholder="+56 9 1234 5678" />
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-2">Comuna *</label>
+                                <select required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none">
+                                    <option value="">Selecciona</option>
+                                    <option>Ancud</option>
+                                    <option>Castro</option>
+                                    <option>Chonchi</option>
+                                    <option>Curaco de Vélez</option>
+                                    <option>Dalcahue</option>
+                                    <option>Puqueldón</option>
+                                    <option>Queilén</option>
+                                    <option>Quellón</option>
+                                    <option>Quemchi</option>
+                                    <option>Quinchao</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold mb-2">Dirección / Sector</label>
+                                <input type="text" class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none" placeholder="Opcional" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TU PRIMER PRODUCTO -->
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl border-2 border-purple-300">
+                        <h3 class="text-xl font-bold mb-4">📦 Tu Primer Producto</h3>
+                        
+                        <div class="mb-4">
+                            <label class="block font-semibold mb-2">¿Qué vendes? *</label>
+                            <select required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none" onchange="updateCategoriaEjemplo(this)">
+                                <option value="">Selecciona categoría</option>
+                                <option value="agricultura">🥔 Agricultura (papas, verduras, frutas)</option>
+                                <option value="mar">🦪 Productos del Mar (mariscos, pescado)</option>
+                                <option value="artesania">🧶 Artesanía (tejidos, cestería, madera)</option>
+                                <option value="gastronomia">🍽️ Gastronomía (milcao, curanto, conservas)</option>
+                                <option value="hierbas">🌿 Hierbas y Medicina Natural</option>
+                                <option value="animales">🐑 Productos Animales (lana, queso, huevos)</option>
+                                <option value="servicios">⚒️ Servicios (reparaciones, transporte)</option>
+                                <option value="otro">📦 Otro</option>
+                            </select>
+                            <p id="categoria-ejemplo" class="text-sm text-gray-600 mt-2"></p>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block font-semibold mb-2">Nombre del Producto *</label>
+                            <input type="text" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none" placeholder="Ej: Papas Nativas Variedad Bruja (10kg)" />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block font-semibold mb-2">Descripción *</label>
+                            <textarea rows="3" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none" placeholder="Describe tu producto: qué es, cómo se hace, qué lo hace especial..."></textarea>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block font-semibold mb-2">Precio en Puntos Minkoo *</label>
+                                <input type="number" min="1" required class="w-full p-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none" placeholder="Ej: 150" oninput="calcularPrecioReferencia(this)" />
+                                <p class="text-xs text-gray-600 mt-1">Recuerda: 1 punto = $100 pesos</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border-2 border-purple-200">
+                                <label class="block font-semibold mb-2 text-sm">Precio Referencia (pesos):</label>
+                                <p id="precio-referencia" class="text-3xl font-bold text-purple-600">$0</p>
+                            </div>
+                        </div>
+
+                        <!-- FOTO PRODUCTO -->
+                        <div>
+                            <label class="block font-semibold mb-2">Foto del Producto *</label>
+                            <label class="block w-full cursor-pointer">
+                                <div class="border-4 border-dashed border-purple-300 rounded-2xl p-6 text-center hover:border-purple-500 hover:bg-white transition">
+                                    <div class="text-4xl mb-2">📸</div>
+                                    <p class="font-bold text-purple-700 mb-1">Saca una foto de tu producto</p>
+                                    <p class="text-xs text-gray-600">o selecciona de tu galería</p>
+                                </div>
+                                <input type="file" accept="image/*" capture="environment" required class="hidden" onchange="previewImageProductor(event)" />
+                            </label>
+                        </div>
+
+                        <div id="preview-container-productor" class="hidden mt-4">
+                            <div class="bg-white p-4 rounded-xl">
+                                <p class="font-semibold mb-2">Vista previa:</p>
+                                <img id="image-preview-productor" class="w-full rounded-lg" />
+                                <button type="button" onclick="removeImageProductor()" class="mt-3 text-red-600 hover:text-red-700 font-semibold">
+                                    ✕ Cambiar foto
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CÓMO FUNCIONA -->
+                    <div class="bg-blue-50 border-2 border-blue-300 p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-4 text-blue-900">📋 ¿Qué Pasa Después?</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-start space-x-3">
+                                <span class="text-2xl">1️⃣</span>
+                                <div>
+                                    <p class="font-semibold">Revisamos tu producto (24 horas)</p>
+                                    <p class="text-sm text-gray-700">Verificamos que sea local y de calidad</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="text-2xl">2️⃣</span>
+                                <div>
+                                    <p class="font-semibold">Te aprobamos y creamos tu perfil</p>
+                                    <p class="text-sm text-gray-700">Apareces en el marketplace Minkoo</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="text-2xl">3️⃣</span>
+                                <div>
+                                    <p class="font-semibold">Guardianes te compran con sus puntos</p>
+                                    <p class="text-sm text-gray-700">Te contactan por WhatsApp para coordinar entrega</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <span class="text-2xl">4️⃣</span>
+                                <div>
+                                    <p class="font-semibold">Recibes Puntos Minkoo</p>
+                                    <p class="text-sm text-gray-700">Úsalos para comprar lo que necesites de otros productores</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TÉRMINOS -->
+                    <div class="bg-green-50 border-2 border-green-300 p-6 rounded-2xl">
+                        <label class="flex items-start space-x-3 cursor-pointer">
+                            <input type="checkbox" required class="mt-1 w-5 h-5" />
+                            <span class="text-sm">
+                                <strong>Acepto:</strong> Entiendo que los Puntos Minkoo solo se pueden usar dentro del sistema de trueque de Chiloé. No se pueden convertir a pesos. Me comprometo a entregar productos de calidad y respetar los precios acordados.
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- BOTÓN ENVIAR -->
+                    <button type="submit" class="w-full gradient-purple text-white font-bold py-5 rounded-2xl text-xl hover:opacity-90 transition shadow-2xl pulse-soft">
+                        🎉 Registrarme en Trueque Minkoo
+                    </button>
+
+                    <p class="text-center text-sm text-gray-600">
+                        ⚡ Aprobación en menos de 24 horas
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: CONFIRMACIÓN GUARDIÁN -->
+    <div id="confirmacion-guardian" class="hidden max-w-3xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 text-center">
+            <div class="text-7xl mb-6 animate-bounce">🎉</div>
+            <h2 class="text-4xl font-bold text-emerald-600 mb-4">¡Postulación Enviada!</h2>
+            <p class="text-xl text-gray-700 mb-8">
+                Gracias por tu interés en ser Guardián SIPAM. Hemos recibido tu postulación exitosamente.
+            </p>
+
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-6 mb-8">
+                <h3 class="font-bold text-lg mb-4 text-emerald-900">📞 Próximos Pasos:</h3>
+                <div class="text-left space-y-3 text-gray-700">
+                    <p>✅ En <strong>2-3 días hábiles</strong> te llamaremos al teléfono que nos diste</p>
+                    <p>✅ Agendaremos una entrevista para conocerte mejor</p>
+                    <p>✅ Visitaremos tu taller/espacio para ver tu oficio</p>
+                    <p>✅ Si todo va bien, en <strong>30 días</strong> serás Guardián certificado</p>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <p class="text-gray-600 mb-4">Hemos enviado un resumen a tu WhatsApp:</p>
+                <p class="font-mono text-sm bg-gray-100 p-4 rounded-lg">+56 9 XXXX XXXX</p>
+            </div>
+
+            <button onclick="volverInicio()" class="gradient-green text-white font-bold px-8 py-4 rounded-xl text-lg hover:opacity-90 transition">
+                Volver al Inicio
+            </button>
+        </div>
+    </div>
+
+    <!-- SECCIÓN: CONFIRMACIÓN PRODUCTOR -->
+    <div id="confirmacion-productor" class="hidden max-w-3xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 text-center">
+            <div class="text-7xl mb-6 animate-bounce">🎊</div>
+            <h2 class="text-4xl font-bold text-purple-600 mb-4">¡Bienvenido al Trueque Minkoo!</h2>
+            <p class="text-xl text-gray-700 mb-8">
+                Tu producto ya está en revisión. En menos de 24 horas estarás vendiendo.
+            </p>
+
+            <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-6 mb-8">
+                <h3 class="font-bold text-lg mb-4 text-purple-900">🚀 ¿Qué Sigue?</h3>
+                <div class="text-left space-y-3 text-gray-700">
+                    <p>✅ Revisaremos tu producto en las próximas <strong>24 horas</strong></p>
+                    <p>✅ Te enviaremos tu acceso al portal de Productor Minkoo</p>
+                    <p>✅ Podrás ver tus ventas, agregar más productos y comprar con tus puntos</p>
+                    <p>✅ Los Guardianes SIPAM podrán comprarte inmediatamente</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 mb-8">
+                <div class="bg-green-50 border-2 border-green-300 p-4 rounded-xl">
+                    <p class="font-bold text-green-900 mb-2">💰 Sin Comisiones</p>
+                    <p class="text-sm text-gray-700">Te quedas con el 100% del precio</p>
+                </div>
+                <div class="bg-blue-50 border-2 border-blue-300 p-4 rounded-xl">
+                    <p class="font-bold text-blue-900 mb-2">🔄 Economía Circular</p>
+                    <p class="text-sm text-gray-700">Fortaleces la economía local</p>
+                </div>
+            </div>
+
+            <button onclick="volverInicio()" class="gradient-purple text-white font-bold px-8 py-4 rounded-xl text-lg hover:opacity-90 transition">
+                Volver al Inicio
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="gradient-green text-white py-12 mt-16">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-3 gap-8 mb-8">
+            <div>
+                <h4 class="text-xl font-bold mb-4">Cooperativa SIPAM Chiloé</h4>
+                <p class="text-emerald-100">Patrimonio Agrícola Mundial UNESCO GIAHS</p>
+                <p class="text-sm text-emerald-200 mt-2">Preservando conocimientos ancestrales desde 2022</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Contacto</h4>
+                <p class="text-emerald-100">📞 WhatsApp: +56 9 XXXX XXXX</p>
+                <p class="text-emerald-100">📧 info@sipamchiloe.cl</p>
+                <p class="text-emerald-100">📍 Castro, Chiloé</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Síguenos</h4>
+                <div class="flex space-x-4 text-2xl">
+                    <a href="#" class="hover:text-emerald-200 transition">📘</a>
+                    <a href="#" class="hover:text-emerald-200 transition">📷</a>
+                    <a href="#" class="hover:text-emerald-200 transition">🐦</a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-emerald-200 text-sm border-t border-emerald-400 pt-6">
+            <p>© 2024 Cooperativa SIPAM Chiloé · Sistema Minkoo v2.0 · Blockchain Ethereum</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+// NAVEGACIÓN ENTRE SECCIONES
+function iniciarPostulacionGuardian() {
+    document.querySelector('.grid.md\\:grid-cols-2').classList.add('hidden');
+    document.getElementById('form-guardian').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function iniciarRegistroProductor() {
+    document.querySelector('.grid.md\\:grid-cols-2').classList.add('hidden');
+    document.getElementById('form-productor').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function volverInicio() {
+    // Ocultar todos los formularios y confirmaciones
+    document.getElementById('form-guardian').classList.add('hidden');
+    document.getElementById('form-productor').classList.add('hidden');
+    document.getElementById('confirmacion-guardian').classList.add('hidden');
+    document.getElementById('confirmacion-productor').classList.add('hidden');
+    
+    // Mostrar opciones iniciales
+    document.querySelector('.grid.md\\:grid-cols-2').classList.remove('hidden');
+    
+    // Reset forms
+    document.getElementById('guardian-form').reset();
+    document.getElementById('productor-form').reset();
+    
+    // Limpiar previews
+    document.getElementById('preview-container').classList.add('hidden');
+    document.getElementById('preview-container-productor').classList.add('hidden');
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// PREVIEW DE IMÁGENES - GUARDIÁN
+function previewImage(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('image-preview').src = e.target.result;
+            document.getElementById('preview-container').classList.remove('hidden');
+        }
+        reader.readAsDataURL(file);
+    }
+}
+
+function removeImage() {
+    document.getElementById('preview-container').classList.add('hidden');
+    document.getElementById('image-preview').src = '';
+    // Reset file input
+    const fileInput = document.querySelector('#form-guardian input[type="file"]');
+    fileInput.value = '';
+}
+
+// PREVIEW DE IMÁGENES - PRODUCTOR
+function previewImageProductor(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('image-preview-productor').src = e.target.result;
+            document.getElementById('preview-container-productor').classList.remove('hidden');
+        }
+        reader.readAsDataURL(file);
+    }
+}
+
+function removeImageProductor() {
+    document.getElementById('preview-container-productor').classList.add('hidden');
+    document.getElementById('image-preview-productor').src = '';
+    const fileInput = document.querySelector('#form-productor input[type="file"]');
+    fileInput.value = '';
+}
+
+// CALCULADORA DE PRECIO - PRODUCTOR
+function calcularPrecioReferencia(input) {
+    const puntos = parseFloat(input.value) || 0;
+    const pesos = puntos * 100;
+    document.getElementById('precio-referencia').textContent = '$' + pesos.toLocaleString('es-CL');
+}
+
+// EJEMPLOS DE CATEGORÍA
+function updateCategoriaEjemplo(select) {
+    const ejemplos = {
+        'agricultura': 'Ej: Papas nativas 10kg = 150 puntos ($15,000)',
+        'mar': 'Ej: Cholgas frescas 1kg = 80 puntos ($8,000)',
+        'artesania': 'Ej: Textil chilote 80x120cm = 450 puntos ($45,000)',
+        'gastronomia': 'Ej: Milcaos caseros (10 unid) = 50 puntos ($5,000)',
+        'hierbas': 'Ej: Mezcla hierbas medicinales = 30 puntos ($3,000)',
+        'animales': 'Ej: Queso oveja artesanal 500g = 70 puntos ($7,000)',
+        'servicios': 'Ej: Reparación herramientas = 100 puntos ($10,000)',
+        'otro': 'Especifica tu producto'
+    };
+    
+    const ejemplo = document.getElementById('categoria-ejemplo');
+    ejemplo.textContent = ejemplos[select.value] || '';
+}
+
+// SUBMIT GUARDIÁN
+function submitGuardian(event) {
+    event.preventDefault();
+    
+    // Simular envío
+    document.getElementById('form-guardian').classList.add('hidden');
+    document.getElementById('confirmacion-guardian').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    // Aquí iría la lógica real de envío al backend
+    console.log('Formulario Guardián enviado');
+}
+
+// SUBMIT PRODUCTOR
+function submitProductor(event) {
+    event.preventDefault();
+    
+    // Simular envío
+    document.getElementById('form-productor').classList.add('hidden');
+    document.getElementById('confirmacion-productor').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    
+    // Aquí iría la lógica real de envío al backend
+    console.log('Formulario Productor enviado');
+}
+</script>
+
+</body>
+</html>

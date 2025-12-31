@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minkoo - Turismo y Portales</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50">
+  <!-- Navegación Principal -->
+  <nav class="bg-white shadow fixed top-0 left-0 right-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 bg-green-700 rounded flex items-center justify-center text-white font-bold">🌊</div>
+        <span class="font-bold text-lg">Minkoo</span>
+      </div>
+      <div class="flex space-x-4 text-sm">
+        <button onclick="showSection('home')" class="hover:text-amber-600 font-semibold">Inicio</button>
+        <!-- Botón actualiza login Guardian: ahora abre modal de acceso -->
+        <button onclick="mostrarLoginGuardian()" class="hover:text-amber-600 font-semibold">Guardián SIPAM</button>
+        <!-- Botón actualiza login Productor: ahora abre modal de acceso -->
+        <button onclick="mostrarLoginProductor()" class="hover:text-amber-600 font-semibold">Productor Minkoo</button>
+        <!-- Botón para acceder al Panel Administrador a través de modal de contraseña -->
+        <button onclick="mostrarLoginAdmin()" class="hover:text-amber-600 font-semibold">Administrador</button>
+      </div>
+    </div>
+  </nav>
+  <!-- Secciones -->
+  <div id="home-section" class="pt-20">
+    <!-- Contenido del Home de Minkoo (nuevo diseño) -->
+    <div class="min-h-screen relative">
+      <!-- Hero background image -->
+      <div class="absolute inset-0">
+        <img src="https://sipamloslagos.cl/chiloe/wp-content/uploads/2023/09/Slide-principal-2.png" alt="Chiloé hero" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/70"></div>
+      </div>
+      <div class="relative z-10 container mx-auto px-6 py-16 flex flex-col items-center justify-center text-center text-white space-y-8">
+        <div class="flex flex-col items-center">
+          <div class="w-28 h-28 bg-white bg-opacity-90 rounded-full flex items-center justify-center shadow-xl mb-4">
+            <svg class="w-12 h-12 text-green-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+            </svg>
+          </div>
+          <h1 class="text-5xl md:text-7xl font-extrabold mb-2">Minkoo</h1>
+          <p class="text-lg md:text-2xl text-amber-300 font-semibold">Turismo Comunitario SIPAM Chiloé</p>
+          <p class="mt-2 text-sm md:text-base text-gray-200 max-w-2xl">Descubre experiencias auténticas en comunidades certificadas. Un legado para el futuro.</p>
+        </div>
+
+        <!-- Resumen de secciones -->
+        <section class="w-full max-w-5xl mx-auto mt-10 px-4">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-6">¿Qué es Minkoo?</h2>
+          <p class="text-md md:text-lg text-gray-200 mb-8 max-w-4xl mx-auto">
+            Minkoo es una plataforma de turismo comunitario que conecta a viajeros con guardianes del patrimonio agrícola
+            y productores locales de Chiloé. Aquí puedes vivir experiencias auténticas, convertirte en guardián
+            certificado y vender o intercambiar productos de la isla.
+          </p>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white bg-opacity-90 p-6 rounded-2xl shadow-lg backdrop-blur-sm">
+              <div class="flex items-center mb-4">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-sky-500 to-cyan-500 flex items-center justify-center text-white text-2xl mr-3">👤</div>
+                <h3 class="text-xl font-bold text-gray-900">Para Turistas</h3>
+              </div>
+              <p class="text-gray-700 mb-4 text-sm">Descubre rutas certificadas y elige hasta 3 experiencias por viaje.
+                Reserva fechas y vive aventuras únicas en comunidades SIPAM.</p>
+            </div>
+            <div class="bg-white bg-opacity-90 p-6 rounded-2xl shadow-lg backdrop-blur-sm">
+              <div class="flex items-center mb-4">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-amber-600 to-orange-500 flex items-center justify-center text-white text-2xl mr-3">🧔</div>
+                <h3 class="text-xl font-bold text-gray-900">Para Guardianes</h3>
+              </div>
+              <p class="text-gray-700 mb-4 text-sm">Postula y conviértete en guardián SIPAM para compartir tu oficio ancestral.
+                Obtén certificación UNESCO, ingresos justos y participa en nuestra cooperativa.</p>
+            </div>
+            <div class="bg-white bg-opacity-90 p-6 rounded-2xl shadow-lg backdrop-blur-sm">
+              <div class="flex items-center mb-4">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 flex items-center justify-center text-white text-2xl mr-3">🏪</div>
+                <h3 class="text-xl font-bold text-gray-900">Para Productores</h3>
+              </div>
+              <p class="text-gray-700 mb-4 text-sm">Vende tus productos en nuestro marketplace de trueque. Recibe puntos Minkoo
+                al vender y úsalos para comprar a otros productores dentro de la isla.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Botones para tipos de usuario -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-5xl mt-12">
+          <!-- Turista -->
+          <button onclick="showSection('turista')" class="bg-white text-gray-800 rounded-2xl p-6 flex flex-col items-center shadow-lg hover:shadow-2xl transition transform hover:-translate-y-1">
+            <div class="w-16 h-16 mb-4 rounded-full bg-gradient-to-tr from-sky-500 to-cyan-400 flex items-center justify-center">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Soy Turista</h3>
+            <p class="text-sm text-gray-600 mb-4">Explora experiencias auténticas en comunidades SIPAM.</p>
+            <span class="inline-block bg-sky-100 text-sky-700 px-4 py-1 rounded-full text-xs font-semibold">Explorar rutas</span>
+          </button>
+          <!-- Guardián -->
+          <button onclick="mostrarLoginGuardian()" class="bg-white text-gray-800 rounded-2xl p-6 flex flex-col items-center shadow-lg hover:shadow-2xl transition transform hover:-translate-y-1">
+            <div class="w-16 h-16 mb-4 rounded-full bg-gradient-to-tr from-amber-500 to-orange-400 flex items-center justify-center">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Soy Guardián</h3>
+            <p class="text-sm text-gray-600 mb-4">Gestiona tus experiencias turísticas y preserva el patrimonio.</p>
+            <span class="inline-block bg-amber-100 text-amber-700 px-4 py-1 rounded-full text-xs font-semibold">Portal Guardianes</span>
+          </button>
+          <!-- Productor -->
+          <button onclick="mostrarLoginProductor()" class="bg-white text-gray-800 rounded-2xl p-6 flex flex-col items-center shadow-lg hover:shadow-2xl transition transform hover:-translate-y-1">
+            <div class="w-16 h-16 mb-4 rounded-full bg-gradient-to-tr from-purple-600 to-violet-500 flex items-center justify-center">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Soy Productor</h3>
+            <p class="text-sm text-gray-600 mb-4">Vende productos locales en nuestro marketplace comunitario.</p>
+            <span class="inline-block bg-purple-100 text-purple-700 px-4 py-1 rounded-full text-xs font-semibold">Marketplace</span>
+          </button>
+          <!-- Administrador -->
+          <button onclick="mostrarLoginAdmin()" class="bg-white text-gray-800 rounded-2xl p-6 flex flex-col items-center shadow-lg hover:shadow-2xl transition transform hover:-translate-y-1">
+            <div class="w-16 h-16 mb-4 rounded-full bg-gradient-to-tr from-gray-800 to-gray-600 flex items-center justify-center">
+              <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Administrador</h3>
+            <p class="text-sm text-gray-600 mb-4">Controla y gestiona toda la plataforma Minkoo.</p>
+            <span class="inline-block bg-amber-200 text-amber-700 px-4 py-1 rounded-full text-xs font-semibold">Acceso restringido</span>
+          </button>
+        </div>
+        <!-- Respaldos -->
+        <div class="mt-16 text-center">
+          <p class="text-gray-200 text-sm mb-4">Con el respaldo de:</p>
+          <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-200">
+            <span class="bg-white/20 px-3 py-1 rounded">FAO</span>
+            <span class="bg-white/20 px-3 py-1 rounded">UNESCO</span>
+            <span class="bg-white/20 px-3 py-1 rounded">INDAP</span>
+            <span class="bg-white/20 px-3 py-1 rounded">MINAGRI</span>
+            <span class="bg-white/20 px-3 py-1 rounded">GORE Los Lagos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- NUEVA SECCIÓN: Rutas en Detalle -->
+    <section id="rutas-detalle" class="py-20 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-12">Rutas en Detalle</h2>
+        <!-- Ruta del Curanto -->
+        <div class="mb-12">
+          <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <div class="p-8">
+              <h3 class="text-3xl font-bold mb-2">Ruta del Curanto</h3>
+              <p class="text-lg text-gray-600 mb-1">Del Mar a la Isla</p>
+              <p class="text-sm text-gray-500 mb-4">Duración: 2 días / 1 noche · Próxima fecha: 15 Oct 2024 · 4 espacios</p>
+              <p class="mb-4 text-gray-700">Cada uno elige 3 actividades para recolectar ingredientes del curanto. Al segundo día, navegamos juntos a una isla donde preparamos un curanto gigante con todo lo que cada grupo recolectó. Terminamos en una gran fiesta costumbrista comunitaria.</p>
+              <button onclick="toggleRouteDetails('curanto')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-full font-bold mb-4">Ver experiencias</button>
+              <div id="curanto-details" class="hidden">
+                <!-- Experiencias Curanto -->
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🦪 Mariscar en la Playa</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: 4 horas</p>
+                    <p class="text-sm text-gray-700 mb-2">Sal con mariscadores locales durante la marea baja. Aprende a identificar cholgas, piures, algas cochayuyo y navajuelas. Recolecta con tus manos los mariscos que llevarás al curanto comunitario.</p>
+                    <p class="text-xs text-gray-500">Incluye: Botas de agua, guantes, canasto, guía mariscador</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🤿 Buceo por Mariscos</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: 5 horas</p>
+                    <p class="text-sm text-gray-700 mb-2">Sumérgete en el mar interior con buzos artesanales. Extrae erizos, picorocos y locos del fondo marino.</p>
+                    <p class="text-xs text-gray-500">Incluye: Traje de neopreno, equipo completo, instructor certificado</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">⛵ Navegación y Pesca</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: 4 horas</p>
+                    <p class="text-sm text-gray-700 mb-2">Navega en bote tradicional chilote con pescadores hacia caletas escondidas.</p>
+                    <p class="text-xs text-gray-500">Incluye: Chaleco salvavidas, caña de pescar, carnada, patrón</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🥔 Cocina Tradicional</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: 4 horas</p>
+                    <p class="text-sm text-gray-700 mb-2">En casa de una familia, prepara milcao y chapalele desde cero.</p>
+                    <p class="text-xs text-gray-500">Incluye: Ingredientes, delantal, receta escrita</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🌿 Expedición al Bosque</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: 3 horas</p>
+                    <p class="text-sm text-gray-700 mb-2">Camina por bosque nativo buscando nalca, digüeñes y hierbas.</p>
+                    <p class="text-xs text-gray-500">Incluye: Guía naturalista, cuchillo, mochila, mate</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🔥 Ahumadero Ancestral</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: 3 horas</p>
+                    <p class="text-sm text-gray-700 mb-2">Visita un ahumadero familiar de 200 años.</p>
+                    <p class="text-xs text-gray-500">Incluye: Pescados, leña especial, delantal</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🌾 Cosecha de Papas SIPAM</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: 4 horas</p>
+                    <p class="text-sm text-gray-700 mb-2">Trabaja en un huerto patrimonial cosechando papas nativas.</p>
+                    <p class="text-xs text-gray-500">Incluye: Herramientas, guantes, sombrero</p>
+                  </div>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl">
+                  <h4 class="text-2xl font-bold mb-2">Gran Curanto Comunitario en Isla</h4>
+                  <p class="text-gray-700">Día 2: Navegamos juntos a una isla. Armamos un curanto gigante con TODOS los ingredientes. Celebramos con fiesta costumbrista tradicional.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Ruta de los Maestros -->
+        <div class="mb-12">
+          <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <div class="p-8">
+              <h3 class="text-3xl font-bold mb-2">Ruta de los Maestros</h3>
+              <p class="text-lg text-gray-600 mb-1">Aprende, Crea, Aplica</p>
+              <p class="text-sm text-gray-500 mb-4">Duración: 3 días / 2 noches · Próxima fecha: 22 Oct 2024 · 3 espacios</p>
+              <p class="mb-4 text-gray-700">Aprende 3 oficios tradicionales con maestros reales. El día 3, aplicamos lo aprendido en un proyecto comunitario real: una minga de restauración.</p>
+              <button onclick="toggleRouteDetails('oficios')" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-full font-bold mb-4">Ver experiencias</button>
+              <div id="oficios-details" class="hidden">
+                <!-- Experiencias Oficios -->
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">⚒️ Maestros de Ribera</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Día completo</p>
+                    <p class="text-sm text-gray-700 mb-2">Aprende carpintería naval tradicional en un astillero activo.</p>
+                    <p class="text-xs text-gray-500">Incluye: Herramientas, madera, delantal, navegación</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">⛪ Restauración de Iglesias</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Día completo</p>
+                    <p class="text-sm text-gray-700 mb-2">Trabaja con la Fundación Iglesias de Chiloé.</p>
+                    <p class="text-xs text-gray-500">Incluye: Acceso exclusivo, herramientas, certificado</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🧶 Tejedoras Ancestrales</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Día completo</p>
+                    <p class="text-sm text-gray-700 mb-2">Aprende tejido en telar chilote con maestras.</p>
+                    <p class="text-xs text-gray-500">Incluye: Telar, lanas, tintes naturales</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🧺 Cestería Tradicional</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Medio día</p>
+                    <p class="text-sm text-gray-700 mb-2">Domina el trenzado de fibras nativas.</p>
+                    <p class="text-xs text-gray-500">Incluye: Fibras naturales, herramientas</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🪵 Tallado en Madera</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Medio día</p>
+                    <p class="text-sm text-gray-700 mb-2">Trabaja con maestro tallador.</p>
+                    <p class="text-xs text-gray-500">Incluye: Maderas nativas, gubias</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🏝️ Minga Comunitaria Real</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Día completo</p>
+                    <p class="text-sm text-gray-700 mb-2">Viaja en bote a isla para minga auténtica.</p>
+                    <p class="text-xs text-gray-500">Incluye: Navegación, herramientas, curanto</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🐟 Conservas y Ahumados</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Medio día</p>
+                    <p class="text-sm text-gray-700 mb-2">Aprende conservación tradicional.</p>
+                    <p class="text-xs text-gray-500">Incluye: Pescados, frascos, ahumador</p>
+                  </div>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl">
+                  <h4 class="text-2xl font-bold mb-2">Minga de Restauración Comunitaria</h4>
+                  <p class="text-gray-700">Día 3: Navegamos a isla. Restauramos capilla o construimos muelle. Aplicamos lo aprendido. Curanto de agradecimiento con la comunidad.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Ruta del Bosque Encantado -->
+        <div class="mb-12">
+          <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <div class="p-8">
+              <h3 class="text-3xl font-bold mb-2">Ruta del Bosque Encantado</h3>
+              <p class="text-lg text-gray-600 mb-1">Naturaleza, Mitos y Sabiduría</p>
+              <p class="text-sm text-gray-500 mb-4">Duración: 3 días / 2 noches · Próxima fecha: 18 Oct 2024 · 6 espacios</p>
+              <p class="mb-4 text-gray-700">Elige 3 experiencias que conectan naturaleza y cosmovisión chilota. Culmina en un gran fogón donde todos compartimos lo vivido.</p>
+              <button onclick="toggleRouteDetails('bosque')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-full font-bold mb-4">Ver experiencias</button>
+              <div id="bosque-details" class="hidden">
+                <!-- Experiencias Bosque -->
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🦦 Tras el Huillín</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Medio día</p>
+                    <p class="text-sm text-gray-700 mb-2">Expedición al amanecer con guía naturalista.</p>
+                    <p class="text-xs text-gray-500">Incluye: Binoculares, guía, desayuno</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🦊 Zorro Chilote Endémico</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Tarde-noche</p>
+                    <p class="text-sm text-gray-700 mb-2">Caminata nocturna para avistar zorro chilote.</p>
+                    <p class="text-xs text-gray-500">Incluye: Linternas, cámaras nocturnas</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🌳 Bosque Milenario</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Día completo</p>
+                    <p class="text-sm text-gray-700 mb-2">Trekking por bosque virgen de alerces milenarios.</p>
+                    <p class="text-xs text-gray-500">Incluye: Guía, almuerzo de campo</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🦌 El Pudú Secreto</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Amanecer</p>
+                    <p class="text-sm text-gray-700 mb-2">Excursión silenciosa para observar al pudú.</p>
+                    <p class="text-xs text-gray-500">Incluye: Binoculares, guía, desayuno</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🔮 Ruta de la Brujería</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Medio día</p>
+                    <p class="text-sm text-gray-700 mb-2">Caminata por sitios de brujería chilota.</p>
+                    <p class="text-xs text-gray-500">Incluye: Guía historiador, libro</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🔥 Gran Fogón de Leyendas</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Noche completa</p>
+                    <p class="text-sm text-gray-700 mb-2">Noche con sabios de la comunidad.</p>
+                    <p class="text-xs text-gray-500">Incluye: Fogón, narradores, comida</p>
+                  </div>
+                  <div class="border-2 border-gray-200 rounded-xl p-4">
+                    <h4 class="font-bold text-lg mb-1">🌿 Medicina del Bosque</h4>
+                    <p class="text-sm text-gray-600 mb-1">Duración: Medio día</p>
+                    <p class="text-sm text-gray-700 mb-2">Recorre bosque con curandera.</p>
+                    <p class="text-xs text-gray-500">Incluye: Guía curandera, kit hierbas</p>
+                  </div>
+                </div>
+                <div class="bg-gray-100 p-6 rounded-xl">
+                  <h4 class="text-2xl font-bold mb-2">Fogón Comunitario de Cierre</h4>
+                  <p class="text-gray-700">Día 3: Reunión en ruca para gran fogón. Compartimos experiencias, preparamos comida tradicional. Ceremonia culmina con certificados como Guardianes del Bosque.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Turista Interactiva (internal copy to preserve markup) -->
+    <div id="turista-section-internal" class="hidden">
+      <!-- Turista: Hero -->
+      <section class="bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-900 text-white py-16 md:py-24 text-center">
+        <div class="container mx-auto px-4">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4">Explora las Rutas SIPAM</h2>
+          <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-8">Selecciona tu ruta, elige hasta 3 experiencias y reserva tu fecha para vivir una aventura auténtica en Chiloé.</p>
+          <div class="flex justify-center space-x-4">
+      <a href="#turista-reserva-int" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transition">Reservar ahora</a>
+          </div>
+        </div>
+      </section>
+      <!-- Turista: Formulario -->
+      <section id="turista-reserva-int" class="container mx-auto px-4 py-16">
+        <div class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-xl">
+          <h3 class="text-3xl font-bold mb-6 text-emerald-800">Reserva tu Experiencia</h3>
+          <form id="reserva-form-copy" onsubmit="return false;">
+            <!-- Selección de Ruta -->
+            <div class="mb-6">
+              <label class="block font-bold mb-2">1. Selecciona tu Ruta *</label>
+              <select id="ruta-select-copy" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-lg focus:border-green-600 focus:outline-none" required>
+                <option value="">Elige una ruta</option>
+                <option value="curanto">🌊 Ruta del Curanto - $280 USD</option>
+                <option value="oficios">🔨 Ruta de los Maestros - $440 USD</option>
+                <option value="bosque">🌲 Ruta del Bosque - $390 USD</option>
+              </select>
+            </div>
+            <!-- Selección de Experiencias -->
+            <div id="experiencias-container-copy" class="mb-6 hidden">
+              <div class="flex items-center justify-between mb-4">
+                <label class="block font-bold">2. Elige hasta 3 Experiencias</label>
+                <span id="count-badge-copy" class="px-4 py-1 rounded-full text-sm bg-gray-200 text-gray-700">0/3</span>
+              </div>
+              <div id="experiencias-list-copy" class="space-y-3"></div>
+            </div>
+            <!-- Fecha y Personas -->
+            <div class="grid md:grid-cols-2 gap-4 mb-6">
+              <div>
+                <label class="block font-bold mb-2">Fecha *</label>
+                <input type="date" id="fecha-copy" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-lg focus:border-green-600 focus:outline-none" required />
+              </div>
+              <div>
+                <label class="block font-bold mb-2">Personas *</label>
+                <input type="number" id="personas-copy" min="1" max="12" value="2" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-lg focus:border-green-600 focus:outline-none" required />
+              </div>
+            </div>
+            <!-- Datos Personales -->
+            <div class="mb-6">
+              <label class="block font-bold mb-2">3. Tus Datos</label>
+              <input type="text" id="nombre-copy" placeholder="Nombre completo" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-lg mb-4 focus:border-green-600 focus:outline-none" required />
+              <input type="email" id="email-copy" placeholder="Correo electrónico" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-lg mb-4 focus:border-green-600 focus:outline-none" required />
+              <input type="tel" id="telefono-copy" placeholder="WhatsApp" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-lg focus:border-green-600 focus:outline-none" required />
+            </div>
+            <!-- Botón Enviar -->
+            <button id="submit-btn-copy" type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-4 rounded-lg text-xl transition disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+              Confirmar Reserva
+            </button>
+          </form>
+        </div>
+      </section>
+      <!-- Turista: Información de Rutas -->
+      <section class="container mx-auto px-4 pb-16">
+        <div class="max-w-4xl mx-auto">
+          <h3 class="text-3xl font-bold mb-6 text-emerald-800">Descripción de las Rutas</h3>
+        <!-- Ruta info: actualiza la descripción al cambiar de ruta -->
+        <div id="ruta-info-static" class="space-y-8"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <!-- Sección Guardian: embed portal in iframe -->
+  <!-- Sección Turista: versión visible fuera de home -->
+  <div id="turista-section" class="hidden pt-20">
+    <!-- Turista: Hero -->
+    <section class="bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-900 text-white py-16 md:py-24 text-center">
+      <div class="container mx-auto px-4">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Explora las Rutas SIPAM</h2>
+        <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-8">Selecciona tu ruta, elige hasta 3 experiencias y reserva tu fecha para vivir una aventura auténtica en Chiloé.</p>
+        <div class="flex justify-center space-x-4">
+          <a href="#turista-reserva" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 px-6 rounded-full shadow-lg transition">Reservar ahora</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Turista: Rutas disponibles (cards con breve descripción) -->
+    <section class="container mx-auto px-4 py-12">
+      <h3 class="text-3xl font-bold text-center mb-8 text-emerald-800">Rutas Disponibles</h3>
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <!-- Tarjeta Curanto -->
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+          <div class="bg-gradient-to-br from-blue-600 to-cyan-500 p-8 text-white">
+            <div class="flex items-center mb-4">
+              <div class="text-5xl mr-3">🌊</div>
+              <div>
+                <h4 class="text-2xl font-bold">Ruta del Curanto</h4>
+                <p class="text-sm">Del Mar a la Isla</p>
+              </div>
+            </div>
+            <p class="text-lg mb-4">Duración: 2 días / 1 noche</p>
+            <p class="text-lg mb-4">Desde <span class="font-bold">$280 USD</span></p>
+            <button onclick="selectRouteAndScroll('curanto')" class="bg-white text-blue-600 font-bold px-4 py-2 rounded-lg hover:bg-blue-100 transition">Ver Detalles</button>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-700">Elige 3 experiencias para recolectar ingredientes. Finaliza en un gran curanto comunitario.</p>
+          </div>
+        </div>
+        <!-- Tarjeta Oficios -->
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+          <div class="bg-gradient-to-br from-amber-700 to-orange-600 p-8 text-white">
+            <div class="flex items-center mb-4">
+              <div class="text-5xl mr-3">🔨</div>
+              <div>
+                <h4 class="text-2xl font-bold">Ruta de los Maestros</h4>
+                <p class="text-sm">Aprende, Crea, Aplica</p>
+              </div>
+            </div>
+            <p class="text-lg mb-4">Duración: 3 días / 2 noches</p>
+            <p class="text-lg mb-4">Desde <span class="font-bold">$440 USD</span></p>
+            <button onclick="selectRouteAndScroll('oficios')" class="bg-white text-orange-700 font-bold px-4 py-2 rounded-lg hover:bg-orange-100 transition">Ver Detalles</button>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-700">Aprende 3 oficios tradicionales y participa en una auténtica minga de restauración comunitaria.</p>
+          </div>
+        </div>
+        <!-- Tarjeta Bosque -->
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition">
+          <div class="bg-gradient-to-br from-green-700 to-emerald-600 p-8 text-white">
+            <div class="flex items-center mb-4">
+              <div class="text-5xl mr-3">🌲</div>
+              <div>
+                <h4 class="text-2xl font-bold">Ruta del Bosque</h4>
+                <p class="text-sm">Naturaleza, Mitos y Sabiduría</p>
+              </div>
+            </div>
+            <p class="text-lg mb-4">Duración: 3 días / 2 noches</p>
+            <p class="text-lg mb-4">Desde <span class="font-bold">$390 USD</span></p>
+            <button onclick="selectRouteAndScroll('bosque')" class="bg-white text-green-700 font-bold px-4 py-2 rounded-lg hover:bg-green-100 transition">Ver Detalles</button>
+          </div>
+          <div class="p-6">
+            <p class="text-gray-700">Conecta con la naturaleza y la cosmovisión chilota. Culmina en un gran fogón comunitario.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Turista: Formulario -->
+    <section id="turista-reserva" class="container mx-auto px-4 py-16">
+      <div class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-2xl shadow-xl">
+        <h3 class="text-3xl font-bold mb-6 text-emerald-800">Reserva tu Experiencia</h3>
+        <form id="reserva-form" onsubmit="return false;">
+          <!-- Selección de Ruta -->
+          <div class="mb-6">
+            <label class="block font-bold mb-2">1. Selecciona tu Ruta *</label>
+              <select id="ruta-select" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-lg focus:border-green-600 focus:outline-none" required onchange="handleRouteChange()">
+              <option value="">Elige una ruta</option>
+              <option value="curanto">🌊 Ruta del Curanto - $280 USD</option>
+              <option value="oficios">🔨 Ruta de los Maestros - $440 USD</option>
+              <option value="bosque">🌲 Ruta del Bosque - $390 USD</option>
+            </select>
+          </div>
+          <!-- Selección de Experiencias -->
+            <div id="experiencias-container" class="mb-6 hidden">
+            <div class="flex items-center justify-between mb-4">
+              <label class="block font-bold">2. Elige hasta 3 Experiencias</label>
+                <span id="count-badge" class="px-4 py-1 rounded-full text-sm bg-gray-200 text-gray-700">0/3</span>
+            </div>
+              <div id="experiencias-list" class="space-y-3"></div>
+          </div>
+          <!-- Fecha y Personas -->
+          <div class="grid md:grid-cols-2 gap-4 mb-6">
+            <div>
+              <label class="block font-bold mb-2">Fecha *</label>
+                <input type="date" id="fecha" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-lg focus:border-green-600 focus:outline-none" required />
+            </div>
+            <div>
+              <label class="block font-bold mb-2">Personas *</label>
+                <input type="number" id="personas" min="1" max="12" value="2" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-lg focus:border-green-600 focus:outline-none" required />
+            </div>
+          </div>
+          <!-- Datos Personales -->
+          <div class="mb-6">
+            <label class="block font-bold mb-2">3. Tus Datos</label>
+              <input type="text" id="nombre" placeholder="Nombre completo" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-lg mb-4 focus:border-green-600 focus:outline-none" required />
+              <input type="email" id="email" placeholder="Correo electrónico" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-lg mb-4 focus:border-green-600 focus:outline-none" required />
+              <input type="tel" id="telefono" placeholder="WhatsApp" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 text-lg focus:border-green-600 focus:outline-none" required />
+          </div>
+          <!-- Botón Enviar -->
+            <button id="submit-btn" type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-4 rounded-lg text-xl transition disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+            Confirmar Reserva
+          </button>
+        </form>
+      </div>
+    </section>
+    <!-- Turista: Información de Rutas -->
+    <section class="container mx-auto px-4 pb-16">
+      <div class="max-w-4xl mx-auto">
+        <h3 class="text-3xl font-bold mb-6 text-emerald-800">Descripción de la Ruta Seleccionada</h3>
+          <div id="ruta-info" class="space-y-8"></div>
+      </div>
+    </section>
+  </div>
+  <div id="guardian-section" class="hidden pt-20">
+    <iframe src="guardian_portal.html" class="w-full h-screen" frameborder="0"></iframe>
+  </div>
+  <!-- Sección Productor: embed portal in iframe -->
+  <div id="productor-section" class="hidden pt-20">
+    <iframe src="productor_portal.html" class="w-full h-screen" frameborder="0"></iframe>
+  </div>
+  <!-- Sección Admin: embed admin portal in iframe -->
+  <div id="admin-section" class="hidden pt-20">
+    <iframe src="admin_portal.html" class="w-full h-screen" frameborder="0"></iframe>
+  </div>
+
+  <!-- Modal Login Admin -->
+  <div id="modal-admin" class="hidden fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg max-w-md w-full p-8 shadow-2xl border-4 border-amber-600">
+      <div class="text-center mb-6">
+        <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-gray-800 to-gray-600 rounded-full flex items-center justify-center">
+          <svg class="w-10 h-10 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">Acceso Administrador</h2>
+        <p class="text-gray-600">Ingresa la contraseña para continuar</p>
+      </div>
+      <div class="mb-6">
+        <label class="block text-gray-800 font-bold mb-3">Contraseña</label>
+        <input type="password" id="password-admin" placeholder="Ingresa la contraseña" class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-gray-700 focus:outline-none" onkeypress="if(event.key === 'Enter') verificarAdminPassword()" />
+        <p class="text-xs text-gray-500 mt-2">Pista: demominkoo</p>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="verificarAdminPassword()" class="flex-1 bg-gradient-to-r from-gray-800 to-gray-600 hover:from-black hover:to-gray-800 text-white font-bold py-4 rounded-lg transition">
+          Acceder
+        </button>
+        <button onclick="cerrarModalAdmin()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold px-6 py-4 rounded-lg transition">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Login Guardián -->
+  <div id="modal-guardian-login" class="hidden fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg max-w-md w-full p-8 shadow-2xl border-4 border-amber-600">
+      <div class="text-center mb-6">
+        <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-amber-600 to-amber-500 rounded-full flex items-center justify-center">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">Acceso Guardián SIPAM</h2>
+        <p class="text-gray-600">Ingresa la contraseña para continuar</p>
+      </div>
+      <div class="mb-6">
+        <label class="block text-gray-800 font-bold mb-3">Contraseña</label>
+        <input type="password" id="password-guardian" placeholder="Ingresa la contraseña" class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-amber-600 focus:outline-none" onkeypress="if(event.key === 'Enter') verificarGuardianPassword()" />
+        <p class="text-xs text-gray-500 mt-2">Pista: guardiansipam</p>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="verificarGuardianPassword()" class="flex-1 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 text-white font-bold py-4 rounded-lg transition">Acceder</button>
+        <button onclick="cerrarModalGuardian()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold px-6 py-4 rounded-lg transition">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Login Productor -->
+  <div id="modal-productor-login" class="hidden fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg max-w-md w-full p-8 shadow-2xl border-4 border-purple-600">
+      <div class="text-center mb-6">
+        <div class="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-purple-600 to-pink-500 rounded-full flex items-center justify-center">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">Acceso Productor Minkoo</h2>
+        <p class="text-gray-600">Ingresa la contraseña para continuar</p>
+      </div>
+      <div class="mb-6">
+        <label class="block text-gray-800 font-bold mb-3">Contraseña</label>
+        <input type="password" id="password-productor" placeholder="Ingresa la contraseña" class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-purple-600 focus:outline-none" onkeypress="if(event.key === 'Enter') verificarProductorPassword()" />
+        <p class="text-xs text-gray-500 mt-2">Pista: productorminkoo</p>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="verificarProductorPassword()" class="flex-1 bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white font-bold py-4 rounded-lg transition">Acceder</button>
+        <button onclick="cerrarModalProductor()" class="bg-gray-500 hover:bg-gray-600 text-white font-bold px-6 py-4 rounded-lg transition">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    function showSection(section) {
+      // Hide all sections
+      document.getElementById('home-section').classList.add('hidden');
+      document.getElementById('guardian-section').classList.add('hidden');
+      document.getElementById('productor-section').classList.add('hidden');
+      if (document.getElementById('admin-section')) {
+        document.getElementById('admin-section').classList.add('hidden');
+      }
+      if (document.getElementById('turista-section')) {
+        document.getElementById('turista-section').classList.add('hidden');
+      }
+      // Show selected
+      if (section === 'home') {
+        document.getElementById('home-section').classList.remove('hidden');
+      } else if (section === 'admin') {
+        document.getElementById('admin-section').classList.remove('hidden');
+      } else if (section === 'guardian') {
+        document.getElementById('guardian-section').classList.remove('hidden');
+      } else if (section === 'productor') {
+        document.getElementById('productor-section').classList.remove('hidden');
+      } else if (section === 'turista') {
+        document.getElementById('turista-section').classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    // Show home on load
+    showSection('home');
+
+    // Toggle route details display
+    function toggleRouteDetails(routeId) {
+      const details = document.getElementById(routeId + '-details');
+      if (details) {
+        details.classList.toggle('hidden');
+      }
+    }
+
+    // --- Inicio lógica reserva turística interactiva ---
+    // Datos de rutas y experiencias para la sección de reserva
+    const rutas = {
+      curanto: {
+        nombre: "Ruta del Curanto",
+        precio: "$280 USD",
+        resumen: "Cada uno elige 3 actividades para recolectar ingredientes del curanto. Al segundo día, navegamos juntos a una isla donde preparamos un curanto gigante con todo lo que cada grupo recolectó. Terminamos en una gran fiesta costumbrista comunitaria.",
+        experiencias: [
+          { id: "mariscar", titulo: "Mariscar en la Playa", duracion: "4 horas", descripcion: "Sal con mariscadores locales durante la marea baja. Aprende a identificar cholgas, piures, algas cochayuyo y navajuelas. Recolecta con tus manos los mariscos que llevarás al curanto comunitario." },
+          { id: "buceo", titulo: "Buceo por Mariscos", duracion: "5 horas", descripcion: "Sumérgete en el mar interior con buzos artesanales. Extrae erizos, picorocos y locos del fondo marino." },
+          { id: "navegar", titulo: "Navegación y Pesca", duracion: "4 horas", descripcion: "Navega en bote tradicional chilote con pescadores hacia caletas escondidas." },
+          { id: "milcao", titulo: "Cocina Tradicional", duracion: "4 horas", descripcion: "En casa de una familia, prepara milcao y chapalele desde cero." },
+          { id: "nalca", titulo: "Expedición al Bosque", duracion: "3 horas", descripcion: "Camina por bosque nativo buscando nalca, digüeñes y hierbas." },
+          { id: "ahumar", titulo: "Ahumadero Ancestral", duracion: "3 horas", descripcion: "Visita un ahumadero familiar de 200 años." },
+          { id: "papas", titulo: "Cosecha de Papas SIPAM", duracion: "4 horas", descripcion: "Trabaja en un huerto patrimonial cosechando papas nativas." }
+        ],
+        final: { titulo: "Gran Curanto Comunitario en Isla", descripcion: "Día 2: Navegamos juntos a una isla. Armamos un curanto gigante con TODOS los ingredientes. Celebramos con fiesta costumbrista tradicional." }
+      },
+      oficios: {
+        nombre: "Ruta de los Maestros",
+        precio: "$440 USD",
+        resumen: "Aprende 3 oficios tradicionales con maestros reales. El día 3, aplicamos lo aprendido en un proyecto comunitario real: una minga de restauración.",
+        experiencias: [
+          { id: "ribera", titulo: "Maestros de Ribera", duracion: "Día completo", descripcion: "Aprende carpintería naval tradicional en un astillero activo." },
+          { id: "iglesia", titulo: "Restauración de Iglesias", duracion: "Día completo", descripcion: "Trabaja con la Fundación Iglesias de Chiloé." },
+          { id: "tejer", titulo: "Tejedoras Ancestrales", duracion: "Día completo", descripcion: "Aprende tejido en telar chilote con maestras." },
+          { id: "cesteria", titulo: "Cestería Tradicional", duracion: "Medio día", descripcion: "Domina el trenzado de fibras nativas." },
+          { id: "tallar", titulo: "Tallado en Madera", duracion: "Medio día", descripcion: "Trabaja con maestro tallador." },
+          { id: "minga", titulo: "Minga Comunitaria Real", duracion: "Día completo", descripcion: "Viaja en bote a isla para minga auténtica." },
+          { id: "conservas", titulo: "Conservas y Ahumados", duracion: "Medio día", descripcion: "Aprende conservación tradicional." }
+        ],
+        final: { titulo: "Minga de Restauración Comunitaria", descripcion: "Día 3: Navegamos a isla. Restauramos capilla o construimos muelle. Aplicamos lo aprendido. Curanto de agradecimiento con la comunidad." }
+      },
+      bosque: {
+        nombre: "Ruta del Bosque Encantado",
+        precio: "$390 USD",
+        resumen: "Elige 3 experiencias que conectan naturaleza y cosmovisión chilota. Culmina en un gran fogón donde todos compartimos lo vivido.",
+        experiencias: [
+          { id: "huillin", titulo: "Tras el Huillín", duracion: "Medio día", descripcion: "Expedición al amanecer con guía naturalista." },
+          { id: "zorro", titulo: "Zorro Chilote Endémico", duracion: "Tarde-noche", descripcion: "Caminata nocturna para avistar zorro chilote." },
+          { id: "bosquenativo", titulo: "Bosque Milenario", duracion: "Día completo", descripcion: "Trekking por bosque virgen de alerces milenarios." },
+          { id: "pudu", titulo: "El Pudú Secreto", duracion: "Amanecer", descripcion: "Excursión silenciosa para observar al pudú." },
+          { id: "brujos", titulo: "Ruta de la Brujería", duracion: "Medio día", descripcion: "Caminata por sitios de brujería chilota." },
+          { id: "fogon", titulo: "Gran Fogón de Leyendas", duracion: "Noche completa", descripcion: "Noche con sabios de la comunidad." },
+          { id: "herbologia", titulo: "Medicina del Bosque", duracion: "Medio día", descripcion: "Recorre bosque con curandera." }
+        ],
+        final: { titulo: "Fogón Comunitario de Cierre", descripcion: "Día 3: Reunión en ruca para gran fogón. Compartimos experiencias, preparamos comida tradicional. Ceremonia culmina con certificados como Guardianes del Bosque." }
+      }
+    };
+    let selectedRoute = null;
+    let selectedExperiences = [];
+    function handleRouteChange() {
+      const select = document.getElementById('ruta-select');
+      selectedRoute = select ? select.value : null;
+      selectedExperiences = [];
+      updateExperienceList();
+      updateRouteInfo();
+      updateSubmitState();
+    }
+
+    // Seleccionar ruta desde tarjetas y desplazarse al formulario
+    function selectRouteAndScroll(routeKey) {
+      const select = document.getElementById('ruta-select');
+      if (select) {
+        select.value = routeKey;
+        selectedRoute = routeKey;
+        selectedExperiences = [];
+        handleRouteChange();
+        // Desplazar suavemente al formulario
+        const formSection = document.getElementById('turista-reserva');
+        if (formSection) {
+          formSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    }
+
+    // Funciones para el acceso de administrador
+    function mostrarLoginAdmin() {
+      const modal = document.getElementById('modal-admin');
+      if (modal) {
+        modal.classList.remove('hidden');
+        const input = document.getElementById('password-admin');
+        if (input) {
+          input.value = '';
+          input.focus();
+        }
+      }
+    }
+    function cerrarModalAdmin() {
+      const modal = document.getElementById('modal-admin');
+      if (modal) {
+        modal.classList.add('hidden');
+      }
+      const input = document.getElementById('password-admin');
+      if (input) {
+        input.value = '';
+      }
+    }
+    function verificarAdminPassword() {
+      const input = document.getElementById('password-admin');
+      if (!input) return;
+      if (input.value === 'demominkoo') {
+        cerrarModalAdmin();
+        showSection('admin');
+      } else {
+        alert('Contraseña incorrecta');
+        input.value = '';
+      }
+    }
+
+    // Funciones de acceso para Guardián SIPAM
+    function mostrarLoginGuardian() {
+      const modal = document.getElementById('modal-guardian-login');
+      if (modal) {
+        modal.classList.remove('hidden');
+        const input = document.getElementById('password-guardian');
+        if (input) {
+          input.value = '';
+          input.focus();
+        }
+      }
+    }
+    function cerrarModalGuardian() {
+      const modal = document.getElementById('modal-guardian-login');
+      if (modal) {
+        modal.classList.add('hidden');
+      }
+      const input = document.getElementById('password-guardian');
+      if (input) {
+        input.value = '';
+      }
+    }
+    function verificarGuardianPassword() {
+      const input = document.getElementById('password-guardian');
+      if (!input) return;
+      if (input.value === 'guardiansipam') {
+        cerrarModalGuardian();
+        showSection('guardian');
+      } else {
+        alert('Contraseña incorrecta');
+        input.value = '';
+      }
+    }
+
+    // Funciones de acceso para Productor Minkoo
+    function mostrarLoginProductor() {
+      const modal = document.getElementById('modal-productor-login');
+      if (modal) {
+        modal.classList.remove('hidden');
+        const input = document.getElementById('password-productor');
+        if (input) {
+          input.value = '';
+          input.focus();
+        }
+      }
+    }
+    function cerrarModalProductor() {
+      const modal = document.getElementById('modal-productor-login');
+      if (modal) {
+        modal.classList.add('hidden');
+      }
+      const input = document.getElementById('password-productor');
+      if (input) {
+        input.value = '';
+      }
+    }
+    function verificarProductorPassword() {
+      const input = document.getElementById('password-productor');
+      if (!input) return;
+      if (input.value === 'productorminkoo') {
+        cerrarModalProductor();
+        showSection('productor');
+      } else {
+        alert('Contraseña incorrecta');
+        input.value = '';
+      }
+    }
+    function updateExperienceList() {
+      const container = document.getElementById('experiencias-container');
+      const list = document.getElementById('experiencias-list');
+      const badge = document.getElementById('count-badge');
+      if (!list || !badge || !container) return;
+      list.innerHTML = '';
+      badge.textContent = `${selectedExperiences.length}/3`;
+      if (!selectedRoute) {
+        container.classList.add('hidden');
+        return;
+      }
+      container.classList.remove('hidden');
+      rutas[selectedRoute].experiencias.forEach(exp => {
+        const wrapper = document.createElement('label');
+        wrapper.className = 'block border-2 border-gray-300 rounded-xl p-4 cursor-pointer hover:border-green-500 transition flex items-start space-x-4';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'w-5 h-5 mt-1';
+        checkbox.value = exp.id;
+        checkbox.checked = selectedExperiences.includes(exp.id);
+        checkbox.addEventListener('change', (e) => toggleExperience(e.target));
+        const infoDiv = document.createElement('div');
+        const title = document.createElement('h4');
+        title.className = 'font-bold text-lg mb-1';
+        title.textContent = exp.titulo;
+        const duration = document.createElement('p');
+        duration.className = 'text-sm text-gray-600 mb-1';
+        duration.textContent = `Duración: ${exp.duracion}`;
+        const desc = document.createElement('p');
+        desc.className = 'text-sm text-gray-700';
+        desc.textContent = exp.descripcion;
+        infoDiv.appendChild(title);
+        infoDiv.appendChild(duration);
+        infoDiv.appendChild(desc);
+        wrapper.appendChild(checkbox);
+        wrapper.appendChild(infoDiv);
+        list.appendChild(wrapper);
+      });
+    }
+    function toggleExperience(checkbox) {
+      const expId = checkbox.value;
+      if (checkbox.checked) {
+        if (selectedExperiences.length < 3) {
+          selectedExperiences.push(expId);
+        } else {
+          checkbox.checked = false;
+          alert('Solo puedes seleccionar hasta 3 experiencias.');
+        }
+      } else {
+        selectedExperiences = selectedExperiences.filter(id => id !== expId);
+      }
+      const badge = document.getElementById('count-badge');
+      if (badge) badge.textContent = `${selectedExperiences.length}/3`;
+      updateSubmitState();
+    }
+    function updateRouteInfo() {
+      const info = document.getElementById('ruta-info');
+      if (!info) return;
+      info.innerHTML = '';
+      if (!selectedRoute) return;
+      const ruta = rutas[selectedRoute];
+      const wrapper = document.createElement('div');
+      const title = document.createElement('h4');
+      title.className = 'text-2xl font-bold text-emerald-700 mb-2';
+      title.textContent = ruta.nombre;
+      const precio = document.createElement('p');
+      precio.className = 'text-xl font-bold text-amber-600 mb-4';
+      precio.textContent = `Precio: ${ruta.precio}`;
+      const resumen = document.createElement('p');
+      resumen.className = 'text-gray-700 mb-4';
+      resumen.textContent = ruta.resumen;
+      const finalTitle = document.createElement('h5');
+      finalTitle.className = 'text-xl font-bold text-emerald-600 mt-4';
+      finalTitle.textContent = ruta.final.titulo;
+      const finalDesc = document.createElement('p');
+      finalDesc.className = 'text-gray-700';
+      finalDesc.textContent = ruta.final.descripcion;
+      wrapper.appendChild(title);
+      wrapper.appendChild(precio);
+      wrapper.appendChild(resumen);
+      wrapper.appendChild(finalTitle);
+      wrapper.appendChild(finalDesc);
+      info.appendChild(wrapper);
+    }
+    function updateSubmitState() {
+      const btn = document.getElementById('submit-btn');
+      if (btn) {
+        if (selectedRoute && selectedExperiences.length === 3) {
+          btn.disabled = false;
+        } else {
+          btn.disabled = true;
+        }
+      }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      handleRouteChange();
+    });
+    // --- Fin lógica reserva turística interactiva ---
+  </script>
+</body>
+</html>

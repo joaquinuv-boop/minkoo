@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Productor Minkoo - María González</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .gradient-purple { background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%); }
+        .gradient-green { background: linear-gradient(135deg, #059669 0%, #0d9488 100%); }
+        .gradient-blue { background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%); }
+        .gradient-amber { background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%); }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float { animation: float 3s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+<!-- HEADER -->
+<header class="gradient-purple text-white shadow-2xl sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <span class="text-5xl float">🏪</span>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold">Portal Productor Minkoo</h1>
+                    <p class="text-sm text-purple-200">Marketplace SIPAM Chiloé · Trueque Comunitario</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex items-center space-x-2 bg-amber-500 px-4 py-2 rounded-full">
+                    <span class="text-2xl">🪙</span>
+                    <div>
+                        <p class="text-xs">Puntos Minkoo</p>
+                        <p class="font-bold text-lg">2,340</p>
+                    </div>
+                </div>
+                <div class="text-5xl">👩‍🌾</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- TABS NAVEGACIÓN -->
+<div class="bg-white border-b-2 sticky top-16 md:top-20 z-40 shadow">
+    <div class="container mx-auto px-4">
+        <div class="flex overflow-x-auto" id="tabs">
+            <button onclick="showTab('inicio')" class="tab-btn px-6 py-4 font-semibold border-b-4 border-purple-600 text-purple-700 whitespace-nowrap">
+                🏠 Inicio
+            </button>
+            <button onclick="showTab('mis-productos')" class="tab-btn px-6 py-4 font-semibold border-b-4 border-transparent text-gray-600 whitespace-nowrap">
+                📦 Mis Productos
+            </button>
+            <button onclick="showTab('ventas')" class="tab-btn px-6 py-4 font-semibold border-b-4 border-transparent text-gray-600 whitespace-nowrap">
+                💰 Mis Ventas
+            </button>
+            <button onclick="showTab('comprar')" class="tab-btn px-6 py-4 font-semibold border-b-4 border-transparent text-gray-600 whitespace-nowrap">
+                🛒 Comprar
+            </button>
+            <button onclick="showTab('puntos')" class="tab-btn px-6 py-4 font-semibold border-b-4 border-transparent text-gray-600 whitespace-nowrap">
+                🪙 Mis Puntos
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="container mx-auto px-4 py-8">
+
+    <!-- TAB 1: INICIO -->
+    <div id="tab-inicio" class="tab-content">
+        <div class="mb-8">
+            <h2 class="text-4xl font-bold text-gray-900 mb-2">¡Hola, María González! 👋</h2>
+            <p class="text-gray-600 text-lg">Productora Minkoo desde Octubre 2024 · Castro, Chiloé</p>
+        </div>
+
+        <!-- BIENVENIDA Y EXPLICACIÓN -->
+        <div class="bg-gradient-to-br from-purple-600 to-pink-600 text-white rounded-3xl p-8 mb-8 shadow-xl">
+            <div class="flex items-center space-x-4 mb-6">
+                <span class="text-6xl">🎉</span>
+                <div>
+                    <h3 class="text-3xl font-bold">¡Bienvenida al Trueque Minkoo!</h3>
+                    <p class="text-purple-100 text-lg">Ya eres parte de la economía circular de Chiloé</p>
+                </div>
+            </div>
+
+            <div class="bg-white bg-opacity-20 rounded-2xl p-6 mb-6">
+                <h4 class="text-xl font-bold mb-4">🔄 ¿Cómo funciona esto?</h4>
+                <div class="space-y-3">
+                    <p><strong>1. Vendes:</strong> Los Guardianes SIPAM y otros productores te compran con Puntos Minkoo</p>
+                    <p><strong>2. Ganas puntos:</strong> Por cada venta, ganas puntos (1 punto = $100 pesos)</p>
+                    <p><strong>3. Compras:</strong> Usas tus puntos para comprar lo que necesites de otros productores</p>
+                    <p><strong>4. Fortaleces Chiloé:</strong> El dinero queda en la isla, ayudando a todos</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                <div class="bg-white bg-opacity-20 p-4 rounded-xl">
+                    <p class="font-bold mb-1">✅ Sin Comisiones</p>
+                    <p class="opacity-90">Te quedas con el 100% del precio</p>
+                </div>
+                <div class="bg-white bg-opacity-20 p-4 rounded-xl">
+                    <p class="font-bold mb-1">✅ Sin Intermediarios</p>
+                    <p class="opacity-90">Vendes directo a tu comunidad</p>
+                </div>
+                <div class="bg-white bg-opacity-20 p-4 rounded-xl">
+                    <p class="font-bold mb-1">✅ Apoyo Mutuo</p>
+                    <p class="opacity-90">Todos se ayudan entre sí</p>
+                </div>
+                <div class="bg-white bg-opacity-20 p-4 rounded-xl">
+                    <p class="font-bold mb-1">✅ Fácil y Simple</p>
+                    <p class="opacity-90">Todo por WhatsApp</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATS PRINCIPALES -->
+        <div class="grid md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-purple-500">
+                <div class="text-3xl mb-2">🪙</div>
+                <div class="text-3xl font-bold text-purple-600 mb-1">2,340</div>
+                <p class="text-sm text-gray-600">Puntos Disponibles</p>
+                <p class="text-xs text-emerald-600 font-semibold mt-2">= $234,000 para gastar</p>
+            </div>
+            
+            <div class="gradient-green text-white p-6 rounded-2xl shadow-lg">
+                <div class="text-3xl mb-2">📦</div>
+                <div class="text-3xl font-bold mb-1">8</div>
+                <p class="text-sm opacity-90">Productos Activos</p>
+                <p class="text-xs mt-2 bg-white bg-opacity-20 px-2 py-1 rounded inline-block">En marketplace</p>
+            </div>
+            
+            <div class="gradient-blue text-white p-6 rounded-2xl shadow-lg">
+                <div class="text-3xl mb-2">💰</div>
+                <div class="text-3xl font-bold mb-1">4,820</div>
+                <p class="text-sm opacity-90">Puntos Ganados</p>
+                <p class="text-xs mt-2 bg-white bg-opacity-20 px-2 py-1 rounded inline-block">Este mes</p>
+            </div>
+            
+            <div class="gradient-amber text-white p-6 rounded-2xl shadow-lg">
+                <div class="text-3xl mb-2">⭐</div>
+                <div class="text-3xl font-bold mb-1">4.8</div>
+                <p class="text-sm opacity-90">Calificación</p>
+                <p class="text-xs mt-2 bg-white bg-opacity-20 px-2 py-1 rounded inline-block">23 ventas</p>
+            </div>
+        </div>
+
+        <!-- TU MEJOR PRODUCTO -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h3 class="text-2xl font-bold mb-6">🏆 Tu Producto Más Vendido</h3>
+            
+            <div class="flex flex-col md:flex-row gap-6 items-center">
+                <div class="w-full md:w-1/3">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 rounded-2xl aspect-square flex items-center justify-center">
+                        <span class="text-9xl">🥔</span>
+                    </div>
+                </div>
+                
+                <div class="flex-1">
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-bold">AGRICULTURA</span>
+                    <h4 class="text-2xl font-bold mt-3 mb-2">Papas Nativas Mix (10kg)</h4>
+                    <p class="text-gray-600 mb-4">Variedades: Bruja, Michuñe, Cabra. Cosecha orgánica de mi huerto familiar. Sin químicos.</p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-purple-50 p-3 rounded-xl text-center">
+                            <p class="text-2xl font-bold text-purple-600">150</p>
+                            <p class="text-xs text-gray-600">Puntos</p>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-xl text-center">
+                            <p class="text-2xl font-bold text-green-600">18</p>
+                            <p class="text-xs text-gray-600">Vendidos</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-xl text-center">
+                            <p class="text-2xl font-bold text-blue-600">2,700</p>
+                            <p class="text-xs text-gray-600">Pts. ganados</p>
+                        </div>
+                        <div class="bg-amber-50 p-3 rounded-xl text-center">
+                            <p class="text-2xl font-bold text-amber-600">5.0</p>
+                            <p class="text-xs text-gray-600">Rating</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button class="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-xl transition">
+                            Ver Estadísticas
+                        </button>
+                        <button class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-3 rounded-xl transition">
+                            Editar Producto
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTIVIDAD RECIENTE -->
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <h3 class="text-2xl font-bold mb-6">📊 Actividad Reciente</h3>
+            
+            <div class="space-y-4">
+                <div class="flex items-center justify-between p-4 border-2 border-green-200 bg-green-50 rounded-xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-green-500 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl">
+                            +
+                        </div>
+                        <div>
+                            <p class="font-bold">Venta: Papas Nativas 10kg</p>
+                            <p class="text-sm text-gray-600">Comprador: Pedro Navarro (Guardián SIPAM)</p>
+                            <p class="text-xs text-gray-500">Hoy, 10:30 AM</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-green-600">+150</p>
+                        <p class="text-xs text-gray-600">puntos</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between p-4 border-2 border-purple-200 bg-purple-50 rounded-xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-purple-500 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl">
+                            -
+                        </div>
+                        <div>
+                            <p class="font-bold">Compra: Textil Chilote</p>
+                            <p class="text-sm text-gray-600">Vendedor: Rosa Cárdenas</p>
+                            <p class="text-xs text-gray-500">Ayer, 3:45 PM</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-purple-600">-450</p>
+                        <p class="text-xs text-gray-600">puntos</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between p-4 border-2 border-green-200 bg-green-50 rounded-xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-green-500 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl">
+                            +
+                        </div>
+                        <div>
+                            <p class="font-bold">Venta: Huevos de Campo (30 unid)</p>
+                            <p class="text-sm text-gray-600">Comprador: Ana López</p>
+                            <p class="text-xs text-gray-500">Hace 2 días</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-green-600">+80</p>
+                        <p class="text-xs text-gray-600">puntos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: MIS PRODUCTOS -->
+    <div id="tab-mis-productos" class="tab-content hidden">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h2 class="text-4xl font-bold text-gray-900">📦 Mis Productos</h2>
+                <p class="text-gray-600">Gestiona lo que ofreces en el marketplace</p>
+            </div>
+            <button onclick="mostrarFormNuevoProducto()" class="gradient-purple text-white font-bold px-6 py-3 rounded-xl hover:opacity-90 transition">
+                + Agregar Producto
+            </button>
+        </div>
+
+        <!-- PRODUCTOS ACTIVOS -->
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Producto 1 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="h-48 bg-gradient-to-br from-green-100 to-emerald-200 flex items-center justify-center">
+                    <span class="text-8xl">🥔</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold">ACTIVO</span>
+                        <span class="text-sm text-gray-500">18 vendidos</span>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Papas Nativas Mix (10kg)</h3>
+                    <p class="text-gray-600 text-sm mb-4">Bruja, Michuñe, Cabra. Orgánicas.</p>
+                    
+                    <div class="flex items-center justify-between mb-4 p-3 bg-purple-50 rounded-xl">
+                        <div>
+                            <p class="text-2xl font-bold text-purple-600">150</p>
+                            <p class="text-xs text-gray-600">puntos</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-500">⭐ 5.0</p>
+                            <p class="text-xs text-gray-500">12 reviews</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition text-sm">
+                            Editar
+                        </button>
+                        <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold px-4 py-2 rounded-lg transition text-sm">
+                            Pausar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="h-48 bg-gradient-to-br from-amber-100 to-orange-200 flex items-center justify-center">
+                    <span class="text-8xl">🥚</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold">ACTIVO</span>
+                        <span class="text-sm text-gray-500">8 vendidos</span>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Huevos de Campo (30 unid)</h3>
+                    <p class="text-gray-600 text-sm mb-4">Gallinas libres, alimentación natural.</p>
+                    
+                    <div class="flex items-center justify-between mb-4 p-3 bg-purple-50 rounded-xl">
+                        <div>
+                            <p class="text-2xl font-bold text-purple-600">80</p>
+                            <p class="text-xs text-gray-600">puntos</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-500">⭐ 4.9</p>
+                            <p class="text-xs text-gray-500">7 reviews</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition text-sm">
+                            Editar
+                        </button>
+                        <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold px-4 py-2 rounded-lg transition text-sm">
+                            Pausar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <div class="h-48 bg-gradient-to-br from-green-100 to-lime-200 flex items-center justify-center">
+                    <span class="text-8xl">🥬</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold">ACTIVO</span>
+                        <span class="text-sm text-gray-500">5 vendidos</span>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Verduras Mix Huerto</h3>
+                    <p class="text-gray-600 text-sm mb-4">Lechugas, acelgas, cilantro, perejil.</p>
+                    
+                    <div class="flex items-center justify-between mb-4 p-3 bg-purple-50 rounded-xl">
+                        <div>
+                            <p class="text-2xl font-bold text-purple-600">60</p>
+                            <p class="text-xs text-gray-600">puntos</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-500">⭐ 4.7</p>
+                            <p class="text-xs text-gray-500">4 reviews</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition text-sm">
+                            Editar
+                        </button>
+                        <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold px-4 py-2 rounded-lg transition text-sm">
+                            Pausar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: MIS VENTAS -->
+    <div id="tab-ventas" class="tab-content hidden">
+        <h2 class="text-4xl font-bold mb-8">💰 Historial de Ventas</h2>
+
+        <!-- RESUMEN -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                <p class="text-gray-600 mb-2">Total Ganado (Todo el tiempo)</p>
+                <p class="text-4xl font-bold text-green-600">12,540</p>
+                <p class="text-sm text-gray-500 mt-2">Puntos Minkoo = $1,254,000</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                <p class="text-gray-600 mb-2">Este Mes</p>
+                <p class="text-4xl font-bold text-purple-600">4,820</p>
+                <p class="text-sm text-gray-500 mt-2">Puntos = $482,000</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                <p class="text-gray-600 mb-2">Total Ventas</p>
+                <p class="text-4xl font-bold text-blue-600">73</p>
+                <p class="text-sm text-gray-500 mt-2">Transacciones completadas</p>
+            </div>
+        </div>
+
+        <!-- TABLA VENTAS -->
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <h3 class="text-2xl font-bold mb-6">📜 Últimas Ventas</h3>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="text-left p-4 font-bold">Fecha</th>
+                            <th class="text-left p-4 font-bold">Producto</th>
+                            <th class="text-left p-4 font-bold">Comprador</th>
+                            <th class="text-right p-4 font-bold">Puntos</th>
+                            <th class="text-center p-4 font-bold">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="p-4">31 Oct 2024</td>
+                            <td class="p-4">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🥔</span>
+                                    <span class="font-semibold">Papas Nativas 10kg</span>
+                                </div>
+                            </td>
+                            <td class="p-4">Pedro Navarro (Guardián)</td>
+                            <td class="p-4 text-right font-bold text-green-600">+150</td>
+                            <td class="p-4 text-center">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold">Completada</span>
+                            </td>
+                        </tr>
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="p-4">29 Oct 2024</td>
+                            <td class="p-4">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🥚</span>
+                                    <span class="font-semibold">Huevos Campo 30u</span>
+                                </div>
+                            </td>
+                            <td class="p-4">Ana López</td>
+                            <td class="p-4 text-right font-bold text-green-600">+80</td>
+                            <td class="p-4 text-center">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold">Completada</span>
+                            </td>
+                        </tr>
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="p-4">28 Oct 2024</td>
+                            <td class="p-4">
+                                <div class="flex items-center space-x-3">
+                                    <span class="text-2xl">🥔</span>
+                                    <span class="font-semibold">Papas Nativas 10kg</span>
+                                </div>
+                            </td>
+                            <td class="p-4">José Pérez (Guardián)</td>
+                            <td class="p-4 text-right font-bold text-green-600">+150</td>
+                            <td class="p-4 text-center">
+                                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold">Completada</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4: COMPRAR -->
+    <div id="tab-comprar" class="tab-content hidden">
+        <h2 class="text-4xl font-bold mb-4">🛒 Marketplace Minkoo</h2>
+        <p class="text-xl text-gray-600 mb-8">Compra con tus <strong class="text-purple-600">2,340 Puntos</strong> disponibles</p>
+
+        <!-- CATEGORÍAS -->
+        <div class="flex gap-3 mb-8 overflow-x-auto pb-2">
+            <button class="px-6 py-3 bg-purple-600 text-white rounded-full font-semibold whitespace-nowrap">Todos</button>
+            <button class="px-6 py-3 bg-gray-200 text-gray-700 rounded-full font-semibold hover:bg-gray-300 whitespace-nowrap">🥔 Agricultura</button>
+            <button class="px-6 py-3 bg-gray-200 text-gray-700 rounded-full font-semibold hover:bg-gray-300 whitespace-nowrap">🦪 Mar</button>
+            <button class="px-6 py-3 bg-gray-200 text-gray-700 rounded-full font-semibold hover:bg-gray-300 whitespace-nowrap">🧶 Artesanía</button>
+            <button class="px-6 py-3 bg-gray-200 text-gray-700 rounded-full font-semibold hover:bg-gray-300 whitespace-nowrap">🍽️ Comida</button>
+        </div>
+
+        <!-- PRODUCTOS DISPONIBLES -->
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Producto disponible 1 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+                <div class="h-48 bg-gradient-to-br from-blue-100 to-cyan-200 flex items-center justify-center">
+                    <span class="text-8xl">🧶</span>
+                </div>
+                <div class="p-6">
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-bold">ARTESANÍA</span>
+                    <h3 class="font-bold text-xl mt-3 mb-2">Textil Chilote 120x80</h3>
+                    <p class="text-gray-600 text-sm mb-4">Telar artesanal, lana natural, tintes vegetales.</p>
+                    
+                    <div class="flex items-center justify-between mb-4 p-3 bg-purple-50 rounded-xl">
+                        <div>
+                            <p class="text-3xl font-bold text-purple-600">450</p>
+                            <p class="text-xs text-gray-600">puntos</p>
+                        </div>
+                        <div class="text-right text-sm text-gray-600">
+                            <p>⭐ 5.0</p>
+                            <p class="text-xs">Rosa Cárdenas</p>
+                        </div>
+                    </div>
+
+                    <button class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-xl transition">
+                        Comprar con Puntos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto disponible 2 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+                <div class="h-48 bg-gradient-to-br from-red-100 to-pink-200 flex items-center justify-center">
+                    <span class="text-8xl">🐟</span>
+                </div>
+                <div class="p-6">
+                    <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-bold">MAR</span>
+                    <h3 class="font-bold text-xl mt-3 mb-2">Salmón Ahumado 1kg</h3>
+                    <p class="text-gray-600 text-sm mb-4">Ahumadero tradicional, madera nativa.</p>
+                    
+                    <div class="flex items-center justify-between mb-4 p-3 bg-purple-50 rounded-xl">
+                        <div>
+                            <p class="text-3xl font-bold text-purple-600">280</p>
+                            <p class="text-xs text-gray-600">puntos</p>
+                        </div>
+                        <div class="text-right text-sm text-gray-600">
+                            <p>⭐ 4.8</p>
+                            <p class="text-xs">Pedro Navarro</p>
+                        </div>
+                    </div>
+
+                    <button class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-xl transition">
+                        Comprar con Puntos
+                    </button>
+                </div>
+            </div>
+
+            <!-- Producto disponible 3 -->
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition">
+                <div class="h-48 bg-gradient-to-br from-yellow-100 to-amber-200 flex items-center justify-center">
+                    <span class="text-8xl">🍯</span>
+                </div>
+                <div class="p-6">
+                    <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-bold">GASTRONOMÍA</span>
+                    <h3 class="font-bold text-xl mt-3 mb-2">Miel de Ulmo 1 litro</h3>
+                    <p class="text-gray-600 text-sm mb-4">100% pura, cosecha 2024, bosque nativo.</p>
+                    
+                    <div class="flex items-center justify-between mb-4 p-3 bg-purple-50 rounded-xl">
+                        <div>
+                            <p class="text-3xl font-bold text-purple-600">200</p>
+                            <p class="text-xs text-gray-600">puntos</p>
+                        </div>
+                        <div class="text-right text-sm text-gray-600">
+                            <p>⭐ 4.9</p>
+                            <p class="text-xs">Carlos Muñoz</p>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-xl transition">
+                        Comprar con Puntos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 5: MIS PUNTOS -->
+    <div id="tab-puntos" class="tab-content hidden">
+        <h2 class="text-4xl font-bold mb-8">🪙 Mis Puntos Minkoo</h2>
+
+        <!-- SALDO Y STATS -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-gradient-to-br from-purple-600 to-pink-600 text-white p-8 rounded-2xl shadow-xl">
+                <div class="text-5xl mb-4">🪙</div>
+                <p class="text-lg opacity-90 mb-2">Saldo Disponible</p>
+                <p class="text-5xl font-bold mb-2">2,340</p>
+                <p class="text-sm opacity-90">Puntos Minkoo</p>
+                <p class="text-2xl font-bold mt-4 bg-white bg-opacity-20 px-3 py-2 rounded-lg inline-block">
+                    = $234,000 CLP
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-lg">
+                <div class="text-4xl mb-4">📈</div>
+                <p class="text-gray-600 mb-2">Total Ganado</p>
+                <p class="text-4xl font-bold text-green-600">12,540</p>
+                <p class="text-sm text-gray-500 mt-2">Desde que empezaste</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-lg">
+                <div class="text-4xl mb-4">🛍️</div>
+                <p class="text-gray-600 mb-2">Total Gastado</p>
+                <p class="text-4xl font-bold text-blue-600">10,200</p>
+                <p class="text-sm text-gray-500 mt-2">En compras</p>
+            </div>
+        </div>
+
+        <!-- EXPLICACIÓN PUNTOS -->
+        <div class="bg-gradient-to-br from-blue-50 to-purple-50 border-2 border-purple-200 rounded-2xl p-8 mb-8">
+            <h3 class="text-2xl font-bold mb-4 text-purple-900">💡 ¿Qué son los Puntos Minkoo?</h3>
+            <div class="space-y-3 text-gray-700">
+                <p><strong>Simple:</strong> Es como dinero, pero solo funciona dentro de Chiloé entre productores y guardianes SIPAM.</p>
+                <p><strong>Valor:</strong> 1 Punto Minkoo = $100 pesos chilenos (siempre fijo)</p>
+                <p><strong>Cómo ganas:</strong> Cada vez que alguien te compra un producto, recibes puntos</p>
+                <p><strong>Cómo gastas:</strong> Compras productos y servicios de otros productores</p>
+                <p><strong>Ventaja:</strong> Fortaleces la economía local y ayudas a tu comunidad</p>
+            </div>
+        </div>
+
+        <!-- HISTORIAL -->
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <h3 class="text-2xl font-bold mb-6">📜 Movimientos Recientes</h3>
+            
+            <div class="space-y-4">
+                <div class="flex items-center justify-between p-4 border-2 border-green-200 bg-green-50 rounded-xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-green-500 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold">
+                            +
+                        </div>
+                        <div>
+                            <p class="font-bold text-green-900">Venta: Papas Nativas</p>
+                            <p class="text-sm text-gray-600">Comprador: Pedro Navarro</p>
+                            <p class="text-xs text-gray-500">31 Oct 2024, 10:30 AM</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-green-600">+150</p>
+                        <p class="text-xs text-gray-500">puntos</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between p-4 border-2 border-purple-200 bg-purple-50 rounded-xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-purple-500 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold">
+                            -
+                        </div>
+                        <div>
+                            <p class="font-bold text-purple-900">Compra: Textil Chilote</p>
+                            <p class="text-sm text-gray-600">Vendedor: Rosa Cárdenas</p>
+                            <p class="text-xs text-gray-500">29 Oct 2024, 3:45 PM</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-purple-600">-450</p>
+                        <p class="text-xs text-gray-500">puntos</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between p-4 border-2 border-green-200 bg-green-50 rounded-xl">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-green-500 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold">
+                            +
+                        </div>
+                        <div>
+                            <p class="font-bold text-green-900">Venta: Huevos Campo</p>
+                            <p class="text-sm text-gray-600">Comprador: Ana López</p>
+                            <p class="text-xs text-gray-500">29 Oct 2024, 11:20 AM</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold text-green-600">+80</p>
+                        <p class="text-xs text-gray-500">puntos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="gradient-purple text-white py-12 mt-16">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-3 gap-8 mb-8">
+            <div>
+                <h4 class="text-xl font-bold mb-4">🏪 Trueque Minkoo</h4>
+                <p class="text-purple-100">Sistema de economía circular</p>
+                <p class="text-sm text-purple-200 mt-2">Cooperativa SIPAM Chiloé</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Soporte</h4>
+                <p class="text-purple-100">📞 WhatsApp: +56 9 XXXX XXXX</p>
+                <p class="text-purple-100">📧 trueque@sipamchiloe.cl</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Tu Perfil</h4>
+                <p class="text-purple-100">María González</p>
+                <p class="text-purple-100">Castro, Chiloé</p>
+                <p class="text-sm text-purple-200 mt-2">Miembro desde Oct 2024</p>
+            </div>
+        </div>
+        <div class="text-center text-purple-200 text-sm border-t border-purple-400 pt-6">
+            <p>© 2024 SIPAM Chiloé · Fortaleciendo la economía local</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+// SISTEMA DE TABS
+function showTab(tabName) {
+    const contents = document.querySelectorAll('.tab-content');
+    contents.forEach(content => content.classList.add('hidden'));
+    
+    document.getElementById('tab-' + tabName).classList.remove('hidden');
+    
+    const buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(btn => {
+        btn.classList.remove('border-purple-600', 'text-purple-700');
+        btn.classList.add('border-transparent', 'text-gray-600');
+    });
+    
+    event.target.classList.remove('border-transparent', 'text-gray-600');
+    event.target.classList.add('border-purple-600', 'text-purple-700');
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// MOSTRAR FORM NUEVO PRODUCTO (placeholder)
+function mostrarFormNuevoProducto() {
+    alert('Aquí se abriría el formulario para agregar un nuevo producto. Esta funcionalidad estaría completamente desarrollada en la versión final.');
+}
+</script>
+
+</body>
+</html>
